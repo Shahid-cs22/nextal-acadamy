@@ -1,0 +1,535 @@
+export type ProjectCategory =
+  | 'Apps'
+  | 'Software'
+  | 'Websites'
+  | 'Web Applications'
+  | 'Design'
+  | 'Other';
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: ProjectCategory;
+  subCategory: string;
+  pdfPage: string;
+  summary?: string;
+  highlights?: string[];
+  metrics?: ProjectMetric[];
+  image?: string;
+  gallery?: string[];
+  featuredSize?: 'wide' | 'tall' | 'standard';
+  externalNote?: string;
+  contactInfo?: string[];
+}
+
+export interface ManagementPillar {
+  id: string;
+  title: string;
+  roleLabel: string;
+  description: string;
+  responsibilities: string[];
+  expertise: string[];
+  portfolioScope: string;
+}
+
+export const COMPANY_INFO = {
+  name: 'Nextal Academy',
+  academyBrand: 'Nextal Academy',
+  tagline: "Here's how we turn ideas into brands",
+  closingHeadline: "That's Our Journey. Let's Build Yours.",
+  location: 'Based in India',
+  email: 'info@nextaltechnologies.com',
+  website: 'https://nextalmedia.com',
+  websiteDisplay: 'nextalmedia.com',
+  whoWeAre:
+    'Nextal Academy is a full-service technology and digital solutions company based in India, delivering data-driven strategies that help businesses grow, scale, and stay ahead in competitive markets. We specialize in digital transformation, web and app development, branding, digital marketing, performance marketing, and innovative tech solutions tailored for modern businesses.',
+  whoWeAreExtended:
+    'From building high-performing websites and applications to executing SEO, social media marketing, and paid advertising campaigns, our expert team creates result-oriented strategies focused on enhancing user experience, increasing visibility, generating qualified leads, and maximizing ROI.',
+};
+
+export const FOUNDER_PROFILE = {
+  name: 'Mustafa Subuhan',
+  designation: 'Founder, Nextal Academy',
+  headline: 'Building and scaling digital ecosystems under one vision.',
+  bio: "I'm Mustafa Subuhan, founder of Nextal Academy. I bridge institutional software engineering, advanced SEO algorithms, and commercial brand positioning under one roof — delivering measurable customer acquisition and enduring market leadership across India, the UAE, and the GCC.",
+  photo: '/assets/mustafa-subuhan.jpg',
+  regions: ['India', 'UAE', 'GCC'],
+  focusAreas: [
+    'Institutional Software Engineering',
+    'Advanced SEO Algorithms',
+    'Commercial Brand Positioning',
+  ],
+  socials: [
+    {
+      label: 'Instagram',
+      url: 'https://www.instagram.com/mustafasubuhan',
+      type: 'instagram' as const,
+    },
+    {
+      label: 'Website',
+      url: 'https://mustafasubuhan.com/',
+      type: 'website' as const,
+    },
+    {
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/mustafasubuhan/',
+      type: 'linkedin' as const,
+    },
+  ],
+};
+
+export const CLIENT_LOGOS: string[] = [
+  'Kam Air',
+  'TIM Aerospace',
+  'Al Hadif Business Setup',
+  'Leisure Travel',
+  'Infinity Travel Holidays',
+  'Prime Pass',
+  'Ridez Delivery',
+  'VIARIDEZ',
+  'GoRidez',
+  'AMANAT',
+  'Hariesh Krishnamurthy',
+  'Ababeel Legal Consultants',
+  'ACEKO',
+  'HR Mentor',
+  'Youbuilt',
+  'STOWEN',
+  'Hexis',
+  'Random Panda',
+  'ACCOY',
+  'OLOI',
+  'Task Berry',
+];
+
+export const MANAGEMENT_PILLARS: ManagementPillar[] = [
+  {
+    id: 'mgmt-digital-transformation',
+    title: 'Digital Transformation & Strategy',
+    roleLabel: 'Executive Delivery Pillar',
+    description:
+      'Aligns business growth objectives with scalable digital systems across multiple industries and global markets.',
+    responsibilities: [
+      'Data-driven growth roadmaps',
+      'Cross-industry client delivery',
+      'ROI-focused execution governance',
+    ],
+    expertise: ['Digital Transformation', 'Market Scaling', 'Client Strategy'],
+    portfolioScope: '21+ Partner Brands',
+  },
+  {
+    id: 'mgmt-engineering',
+    title: 'Web, Software & App Engineering',
+    roleLabel: 'Technical Leadership Pillar',
+    description:
+      'Oversees end-to-end architecture and delivery for mobile applications, enterprise software systems, and web platforms.',
+    responsibilities: [
+      'Mobile app & platform delivery',
+      'Enterprise & HR software systems',
+      'Web & blockchain-based builds',
+    ],
+    expertise: ['Mobile Apps', 'Enterprise Software', 'Web Platforms'],
+    portfolioScope: '30 Listed Builds',
+  },
+  {
+    id: 'mgmt-creative',
+    title: 'Brand Identity & Creative Studio',
+    roleLabel: 'Creative Direction Pillar',
+    description:
+      'Leads brand positioning, corporate identity systems, logo design, social media creatives, and high-reach video storytelling.',
+    responsibilities: [
+      'Corporate branding & print collateral',
+      '14-brand social media management',
+      'Multi-language video campaigns',
+    ],
+    expertise: ['Branding', 'Logo Systems', 'Social & Video'],
+    portfolioScope: '14 Social Brands · 11 Logos',
+  },
+  {
+    id: 'mgmt-performance',
+    title: 'Marketing & Paid Media',
+    roleLabel: 'Growth Operations Pillar',
+    description:
+      'Manages high-intent Meta Ads and Google Search/Display campaigns engineered for qualified lead generation and measurable conversions.',
+    responsibilities: [
+      'Google Search & Display lead generation',
+      'Meta Ads reach & WhatsApp funnels',
+      'CPC, CTR & conversion optimization',
+    ],
+    expertise: ['Meta Ads', 'Google Ads', 'Lead Generation'],
+    portfolioScope: '7 Documented Ad Case Studies',
+  },
+];
+
+export const VERIFIED_IMPACT_STATS = [
+  {
+    label: 'Peak Video Campaign Views',
+    value: '12M+',
+    context: 'Kam Air social video campaign',
+  },
+  {
+    label: 'Single Meta Campaign Impressions',
+    value: '784,000+',
+    context: 'Dubai Trading License & Business Setup',
+  },
+  {
+    label: 'Google Ads Qualified Leads',
+    value: '126',
+    context: 'Search & Display Lead Generation',
+  },
+  {
+    label: 'Brands Managed on Social Media',
+    value: '14',
+    context: 'Across aviation, legal, mobility, solar & education',
+  },
+];
+
+export const SOCIAL_MANAGED_BRANDS: string[] = [
+  'Kam Air',
+  'Ababeel Legal Consultant',
+  'GoRidez',
+  'ViaRidez',
+  'GoRidez Delivery',
+  'Trillium',
+  'Al Nema',
+  'Hariesh Krishnamurthy',
+  'Kumari Solar',
+  'Urjamithra',
+  'Evercharge',
+  'PrimePass',
+  'Pioneer College',
+  'Pioneer School',
+];
+
+export const LOGO_DESIGN_BRANDS: string[] = [
+  'artio services',
+  'AUROK Project Management Services',
+  'Freshtohand (Organic Vegetables & Fruits)',
+  'GCAVALLI Commercial Brokers',
+  'AEROSPARES (Aircraft Spare Parts & Components Trading)',
+  'Al qowa Al khadra (Transport by heavy trucks LLC)',
+  'Leaving Cert Maths',
+  'EazyCleanup',
+  'RadiCal Academy of Sciences',
+  'AL EDARIYA Restaurants Management',
+  'TRUE BALANCE (For animals & Birds Feed Trading Co. LLC)',
+];
+
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  // Featured Rich Case Studies & Visual Showcases first in Bento order
+  {
+    id: 'perf-dubai-business-setup',
+    title: 'Dubai Trading License & Business Setup Brand',
+    category: 'Other',
+    subCategory: 'Performance Marketing · Meta Ads',
+    pdfPage: 'Page 13',
+    featuredSize: 'wide',
+    image: '/assets/pdf/page-13.png',
+    summary:
+      'Meta Ads campaign designed to scale enquiries and dominate the Dubai business setup niche.',
+    highlights: [
+      'Goal: Scale enquiries and dominate the Dubai business setup niche',
+      'Platform: Meta Ads Manager campaign execution',
+    ],
+    metrics: [
+      { label: 'Reach', value: '395,000+' },
+      { label: 'Impressions', value: '784,000+' },
+    ],
+  },
+  {
+    id: 'design-tim-aerospace',
+    title: 'TIM Aerospace MRO DWC',
+    category: 'Design',
+    subCategory: 'Branding Design',
+    pdfPage: 'Page 11',
+    featuredSize: 'tall',
+    image: '/assets/pdf/page-11.png',
+    summary:
+      'Corporate branding and capability showcase for TIM Aerospace MRO DWC — "A New Benchmark in Aviation Maintenance".',
+    highlights: [
+      'Highlighted one of the largest independent MRO hangars in the Middle East (18,000 SQM)',
+      'Core brand pillars presented: Sustainability, Safety, Location, Innovation',
+    ],
+  },
+  {
+    id: 'social-kam-air',
+    title: 'Kam Air (@flykamair)',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 7',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-7.png',
+    summary:
+      'Airline social media management and route campaign creatives covering Kabul to Delhi, Doha, Riyadh, and Kam Air Cargo.',
+    highlights: [
+      'Route campaigns: Kabul to Delhi, Kabul to Doha, Kabul to Riyadh',
+      'Kam Air Cargo promotional creatives',
+    ],
+    metrics: [
+      { label: 'Instagram Followers', value: '111K' },
+      { label: 'Posts Managed', value: '2,784' },
+    ],
+    contactInfo: ['kamair.com', '@flykamair'],
+  },
+  {
+    id: 'perf-google-search-display',
+    title: 'Search & Display Campaigns – Lead Generation',
+    category: 'Other',
+    subCategory: 'Performance Marketing · Google Ads',
+    pdfPage: 'Pages 16–17, 19',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-16.png',
+    summary:
+      'Google Search and Display lead generation campaign delivering high-volume clicks and qualified leads.',
+    metrics: [
+      { label: 'Impressions', value: '124,000+' },
+      { label: 'Clicks', value: '3,800+' },
+      { label: 'Quality Leads', value: '126' },
+      { label: 'Ad Spend', value: '₹60,000+' },
+      { label: 'Avg Cost / Conv.', value: '₹476' },
+    ],
+  },
+  {
+    id: 'video-campaigns-suite',
+    title: 'Video Production & Social Reels Suite',
+    category: 'Other',
+    subCategory: 'Video Marketing · 12 Campaigns',
+    pdfPage: 'Pages 9–10',
+    featuredSize: 'wide',
+    image: '/assets/pdf/page-9.png',
+    gallery: ['/assets/pdf/page-9.png', '/assets/pdf/page-10.png'],
+    summary:
+      'Multi-brand short-form and corporate video campaigns spanning aviation, mobility, UAE legal awareness, regional reels, and LinkedIn B2B.',
+    highlights: [
+      'Kam Air: 12M views (Persian/Dari), 181K views ("Connecting Our Heart"), 170K views (flight reel)',
+      'Viaridez: 6,562 views ("Safe, Comfortable, On Time"), 2,087 views (Toyota Coaster)',
+      'UAE Legal & Labour Awareness: 22.2K, 14.5K ("Tenant vs Owner"), and 5,923 views',
+      'Regional & Lifestyle Reels: 246K, 21.7K ("Balcony Gardeners"), and 21.1K views',
+      'TIM Aerospace LinkedIn MRO Middle East 2026: 141 reactions, 3 comments, 12 reposts',
+    ],
+    metrics: [
+      { label: 'Top Reel Views', value: '12M' },
+      { label: 'Total Video Items', value: '12' },
+    ],
+  },
+  {
+    id: 'social-viaridez',
+    title: 'Viaridez Corporate Mobility',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 8',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-8.png',
+    summary:
+      'UAE & Kuwait employee transportation and tech-driven fleet social media creatives.',
+    highlights: [
+      'Campaigns: "Seamless Office Rides in UAE", "Engineered for Daily Operations", "Dubai Coming Soon"',
+      'Corporate Bus Service: Ajman Lulu Centre ↔ Union Metro Station',
+      'Tech-Driven Fleet showcase: GPS tracking, booking app, fleet dashboard',
+    ],
+    contactInfo: ['viaridez.ae', 'info@viaridez.ae'],
+  },
+  {
+    id: 'design-logo-collection',
+    title: 'Logo Design Portfolio (11 Brands)',
+    category: 'Design',
+    subCategory: 'Logo & Visual Identity',
+    pdfPage: 'Page 12',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-12.png',
+    summary:
+      'Custom brand marks and logotypes designed across logistics, aviation spares, commercial brokerage, education, and F&B.',
+    highlights: LOGO_DESIGN_BRANDS,
+    metrics: [{ label: 'Logos Delivered', value: '11' }],
+  },
+  {
+    id: 'design-logitrust',
+    title: 'Logitrust Global Shipping Management',
+    category: 'Design',
+    subCategory: 'Branding Design',
+    pdfPage: 'Page 11',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-11.png',
+    summary:
+      'Corporate branding layout featuring Mission, Vision, and Why Choose Logitrust positioning.',
+    contactInfo: ['logittrust.co', 'info@logittrust.co', '+971 54 202 3392'],
+  },
+  {
+    id: 'design-new-royal-medical',
+    title: 'New Royal Medical And Dental Center L.L.C',
+    category: 'Design',
+    subCategory: 'Branding Design · Healthcare',
+    pdfPage: 'Page 11',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-11.png',
+    summary:
+      'Healthcare brand collateral ("Your Health Is Our Priority") and doctor directory poster for Ras Al Khaimah, UAE.',
+    contactInfo: ['Qawassim Corniche, Ras Al Khaimah, UAE', 'frontoffice@nrmdc.ae', '+971 7 2212050'],
+  },
+  {
+    id: 'social-trillium',
+    title: 'Trillium Financial Broker',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 7',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-7.png',
+    summary:
+      'Financial markets, equities, and crypto trading educational and market-update creatives.',
+    highlights: [
+      'Featured creatives: "Multi-Billion-Dollar Stock Moves", "Update for Brokers Traders", "How Bull and Bear", "Meta Stock Moves Big"',
+    ],
+    metrics: [
+      { label: 'Followers', value: '1,277' },
+      { label: 'Posts', value: '257' },
+    ],
+    contactInfo: ['trilliumfinancialbroker.in'],
+  },
+  {
+    id: 'social-ababeel-legal',
+    title: 'Ababeel Legal Consultant',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 8',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-8.png',
+    summary:
+      'UAE legal and business consultancy social media creatives covering freelancing, corporate shares, and property regulations.',
+    highlights: [
+      'Topics: Freelancing in UAE, Selling Shares, Business Identity, Fake Property Agents in Dubai',
+    ],
+    metrics: [
+      { label: 'Followers', value: '524' },
+      { label: 'Posts', value: '31' },
+    ],
+    contactInfo: ['ababeellegal.com', 'info@ababeellegal.com', '+971567996644'],
+  },
+  {
+    id: 'perf-waves-it',
+    title: 'Waves IT Services – Lead Generation & Brand Reach',
+    category: 'Other',
+    subCategory: 'Performance Marketing · Meta Ads',
+    pdfPage: 'Page 14',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-14.png',
+    summary:
+      'Meta Ads campaign focused on generating qualified leads and expanding brand reach for IT services.',
+    metrics: [
+      { label: 'Reach', value: '67,000+' },
+      { label: 'Impressions', value: '174,000+' },
+      { label: 'Ad Spend', value: '₹16,124' },
+    ],
+  },
+  {
+    id: 'perf-multi-product-whatsapp',
+    title: 'Multi-Product Brand – WhatsApp & Traffic Campaigns',
+    category: 'Other',
+    subCategory: 'Performance Marketing · Meta Ads',
+    pdfPage: 'Pages 14–15',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-14.png',
+    summary:
+      'Direct-response campaign engineered to drive WhatsApp enquiries and website traffic on a lean budget.',
+    metrics: [
+      { label: 'Reach', value: '34,000+' },
+      { label: 'Impressions', value: '91,000+' },
+      { label: 'Link Clicks', value: '300+' },
+      { label: 'WhatsApp Chats', value: '50+' },
+      { label: 'Ad Spend', value: '₹1,081' },
+    ],
+  },
+  {
+    id: 'perf-uae-google-search',
+    title: 'Website Traffic & Lead Generation – UAE',
+    category: 'Other',
+    subCategory: 'Performance Marketing · Google Search',
+    pdfPage: 'Page 15',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-15.png',
+    summary: 'Google Search campaign targeting UAE traffic and lead generation.',
+    metrics: [
+      { label: 'Impressions', value: '30,000+' },
+      { label: 'Clicks', value: '1,000+' },
+      { label: 'Quality Leads', value: '28' },
+      { label: 'Ad Spend', value: 'AED 5,600+' },
+      { label: 'Avg Cost / Conv.', value: 'AED 200' },
+    ],
+  },
+  {
+    id: 'perf-traffic-overview',
+    title: 'Website Traffic Campaign – Performance Overview',
+    category: 'Other',
+    subCategory: 'Performance Marketing · Google Search',
+    pdfPage: 'Page 16',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-16.png',
+    summary: 'High-volume Google Search traffic campaign with optimized cost-per-click.',
+    metrics: [
+      { label: 'Impressions', value: '125,000+' },
+      { label: 'Clicks', value: '3,800+' },
+      { label: 'Avg CPC', value: '₹15.49' },
+      { label: 'Ad Spend', value: '₹60,000' },
+    ],
+  },
+  {
+    id: 'perf-search-conversions',
+    title: 'Search Campaign – Performance Overview (Conversions)',
+    category: 'Other',
+    subCategory: 'Performance Marketing · Google Search',
+    pdfPage: 'Pages 17–18',
+    featuredSize: 'standard',
+    image: '/assets/pdf/page-18.png',
+    summary:
+      'Conversion-tracked Google Search campaign delivering 56 verified conversions at a 4.73% conversion rate.',
+    metrics: [
+      { label: 'Impressions', value: '22,585' },
+      { label: 'Clicks', value: '1,185' },
+      { label: 'CTR', value: '5.25%' },
+      { label: 'Conversions', value: '56' },
+      { label: 'Conv. Rate', value: '4.73%' },
+      { label: 'Cost / Conv.', value: '₹1,530' },
+      { label: 'Ad Spend', value: '₹85,700' },
+    ],
+  },
+
+  // App Works (PDF Page 3 — 8 entries)
+  { id: 'app-random-panda', title: 'Random Panda', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
+  { id: 'app-youbuilt', title: 'Youbuilt', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
+  { id: 'app-lms', title: 'LMS App', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
+  { id: 'app-cab-booking', title: 'Cab Booking', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
+  { id: 'app-audio-streaming', title: 'Audio Streaming App', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
+  { id: 'app-ecommerce-1', title: 'Ecommerce App', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
+  { id: 'app-ecommerce-2', title: 'Ecommerce App', category: 'Apps', subCategory: 'App Works (Entry 2)', pdfPage: 'Page 3' },
+  { id: 'app-blockchain', title: 'Blockchain Based App', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
+
+  // Software Works (PDF Page 4 — 10 entries)
+  { id: 'sw-kdisc', title: 'K-DISC', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-yip', title: 'Y I P', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-red-cross', title: 'Red Cross Society', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-alsagr', title: 'AlSagr Insurance', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-edge-opticals', title: 'EDGE Opticals', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-stowen', title: 'Stowen', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-accoy', title: 'ACCOY', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-colonel-security', title: 'Colonel Security Service', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-buddy-star', title: 'Buddy Star', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  { id: 'sw-hrms', title: 'HR Management System', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+
+  // Website Works (PDF Page 5 — 12 entries)
+  { id: 'web-real-estate', title: 'Real Estate Webiste', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
+  { id: 'web-ecommerce-1', title: 'Ecommerce Website', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
+  { id: 'web-interior-design', title: 'Interior Design', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
+  { id: 'web-technical-service', title: 'Technical Service', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
+  { id: 'web-building-material', title: 'Building Material Brand', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
+  { id: 'web-ecommerce-2', title: 'Ecommerce', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
+  { id: 'web-blockchain-site', title: 'Blockchain Website', category: 'Web Applications', subCategory: 'Website Works', pdfPage: 'Page 5' },
+  { id: 'web-blockchain-1', title: 'Blockchain Based', category: 'Web Applications', subCategory: 'Website Works (Entry 1)', pdfPage: 'Page 5' },
+  { id: 'web-blockchain-2', title: 'Blockchain Based', category: 'Web Applications', subCategory: 'Website Works (Entry 2)', pdfPage: 'Page 5' },
+  { id: 'web-blockchain-3', title: 'Blockchain Based', category: 'Web Applications', subCategory: 'Website Works (Entry 3)', pdfPage: 'Page 5' },
+  { id: 'web-blockchain-4', title: 'Blockchain Based', category: 'Web Applications', subCategory: 'Website Works (Entry 4)', pdfPage: 'Page 5' },
+  { id: 'web-construction', title: 'Construction Company', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
+];
