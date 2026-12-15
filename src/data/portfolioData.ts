@@ -189,6 +189,45 @@ export const VERIFIED_IMPACT_STATS = [
   },
 ];
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-services',
+    question: 'What services does Nextal Academy provide?',
+    answer:
+      'Nextal Academy delivers full-service digital transformation, mobile applications, enterprise software, websites and blockchain platforms, corporate branding and logo design, social media management, video production, and Meta & Google Ads campaigns.',
+  },
+  {
+    id: 'faq-regions-industries',
+    question: 'Which regions and industries do you serve?',
+    answer:
+      'Led by Founder Mustafa Subuhan, Nextal Academy works with businesses across India, the UAE, and the GCC—spanning aviation, legal consultancy, corporate mobility and logistics, healthcare, solar and clean energy, e-commerce, insurance, and education.',
+  },
+  {
+    id: 'faq-results',
+    question: 'What measurable results have your campaigns achieved?',
+    answer:
+      'Documented campaign outcomes include 12M+ peak video views (Kam Air), 784,000+ impressions on a single Meta Ads campaign, 126 qualified leads through Google Search & Display, and active social media management across 14 brands.',
+  },
+  {
+    id: 'faq-management',
+    question: 'How are projects managed from strategy to delivery?',
+    answer:
+      'Execution is structured across four operational pillars—Digital Transformation & Strategy, Web, Software & App Engineering, Brand Identity & Creative Studio, and Marketing & Paid Media—aligning technical engineering, SEO, and commercial brand positioning under one roof.',
+  },
+  {
+    id: 'faq-contact',
+    question: 'How can we start a project or request a consultation?',
+    answer:
+      'You can reach out directly at info@nextaltechnologies.com, visit nextalmedia.com, or send your enquiry using the email form in the Contact section below.',
+  },
+];
+
 export const SOCIAL_MANAGED_BRANDS: string[] = [
   'Kam Air',
   'Ababeel Legal Consultant',

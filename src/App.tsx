@@ -7,6 +7,7 @@ import { ManagersSection } from './components/ManagersSection';
 import { BentoPortfolioSection } from './components/BentoPortfolioSection';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { LeadershipImpactSection } from './components/LeadershipImpactSection';
+import { FaqSection } from './components/FaqSection';
 import { FooterContactSection } from './components/FooterContactSection';
 import { COMPANY_INFO, type PortfolioProject } from './data/portfolioData';
 
@@ -66,6 +67,7 @@ export default function App() {
         <ClientMarquee />
         <BentoPortfolioSection onSelectProject={setSelectedProject} />
         <LeadershipImpactSection />
+        <FaqSection />
       </main>
 
       <FooterContactSection />
