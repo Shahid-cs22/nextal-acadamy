@@ -11,7 +11,7 @@ export function ClientMarquee() {
         className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 h-48 w-[420px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.06),transparent_70%)] blur-2xl"
       />
 
-      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Centered two-tone editorial heading */}
         <h2 className="mb-8 text-center font-display text-xl sm:text-3xl font-medium tracking-tight text-[#111111]">
           <span className="text-[#757575]">Trusted across industries.</span>

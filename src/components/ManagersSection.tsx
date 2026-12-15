@@ -115,7 +115,7 @@ export function ManagersSection() {
 
   return (
     <section id="about" className="py-16 sm:py-24 bg-white border-b border-[#EAEAEA] scroll-mt-16 sm:scroll-mt-[88px]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <SectionDivider label="ABOUT MANAGEMENT" />
 
         {/* Editorial Founder Spotlight */}

@@ -16,6 +16,8 @@ import {
   Palette,
   BarChart3,
   Layers,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import {
   PORTFOLIO_PROJECTS,
@@ -125,6 +127,7 @@ interface BentoPortfolioSectionProps {
 export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All Projects');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
   const mobileStackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: mobileScrollProgress } = useScroll({
     target: mobileStackRef,
@@ -156,6 +159,15 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
     [filteredProjects]
   );
 
+  const hasSearchQuery = searchQuery.trim().length > 0;
+  const visibleProjects = useMemo(
+    () =>
+      showAll || hasSearchQuery
+        ? richShowcaseProjects
+        : richShowcaseProjects.slice(0, 6),
+    [richShowcaseProjects, showAll, hasSearchQuery]
+  );
+
   const catalogProjects = useMemo(
     () => filteredProjects.filter((p) => !p.image && !p.summary && !p.metrics),
     [filteredProjects]
@@ -166,7 +178,7 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
       id="project"
       className="py-16 sm:py-24 bg-[#FAFAFA] border-b border-[#EAEAEA] scroll-mt-16 sm:scroll-mt-[88px]"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <SectionDivider label="SOME OF OUR LATEST WORK" />
 
         {/* Filter & Search Bar */}
@@ -178,7 +190,10 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
                 <button
                   key={tab}
                   type="button"
-                  onClick={() => setActiveFilter(tab)}
+                  onClick={() => {
+                    setActiveFilter(tab);
+                    setShowAll(false);
+                  }}
                   className={`relative px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     isActive
                       ? 'text-white'
@@ -242,6 +257,7 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
               onClick={() => {
                 setActiveFilter('All Projects');
                 setSearchQuery('');
+                setShowAll(false);
               }}
               className="mt-4 rounded-md bg-[#111111] text-white px-4 py-2 text-xs font-semibold hover:bg-[#333333] transition-colors"
             >
@@ -251,14 +267,14 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
         )}
 
         {/* Mobile Sticky Scroll Stacking Cards (< 640px) */}
-        {richShowcaseProjects.length > 0 && (
+        {visibleProjects.length > 0 && (
           <div ref={mobileStackRef} className="sm:hidden pb-4">
-            {richShowcaseProjects.map((project, idx) => (
+            {visibleProjects.map((project, idx) => (
               <MobileStickyProjectCard
                 key={project.id}
                 project={project}
                 index={idx}
-                total={richShowcaseProjects.length}
+                total={visibleProjects.length}
                 progress={mobileScrollProgress}
                 onSelect={onSelectProject}
               />
@@ -267,13 +283,13 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
         )}
 
         {/* Tablet & Desktop 2/3-Column Framed White Cards (>= 640px) */}
-        {richShowcaseProjects.length > 0 && (
+        {visibleProjects.length > 0 && (
           <motion.div
             layout
             className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"
           >
             <AnimatePresence mode="popLayout">
-              {richShowcaseProjects.map((project, idx) => (
+              {visibleProjects.map((project, idx) => (
                 <motion.article
                   layout
                   key={project.id}
@@ -289,6 +305,29 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
               ))}
             </AnimatePresence>
           </motion.div>
+        )}
+
+        {/* View More / Show Less Toggle */}
+        {richShowcaseProjects.length > 6 && !hasSearchQuery && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-full border border-[#EAEAEA] bg-white px-6 py-2.5 text-sm font-medium text-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200 cursor-pointer"
+            >
+              {showAll ? (
+                <>
+                  Show Less
+                  <ChevronUp className="w-4 h-4" />
+                </>
+              ) : (
+                <>
+                  View More ({richShowcaseProjects.length - 6})
+                  <ChevronDown className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </div>
         )}
 
         {/* Directory Cards for App Works / Software Works / Website Works (Pages 3-5) */}

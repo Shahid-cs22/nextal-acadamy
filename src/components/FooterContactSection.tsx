@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/portfolioData';
 import { Reveal } from './Reveal';
+import { SectionDivider } from './SectionDivider';
 
 const FOOTER_LINKS = [
   { label: 'About', href: '#about' },
@@ -58,15 +59,13 @@ export function FooterContactSection() {
     <footer id="contact" className="bg-white scroll-mt-16 sm:scroll-mt-[88px]">
       {/* 1. Top Contact Intro Band (#FFFFFF) */}
       <div className="bg-white border-t border-b border-[#DDDDDD] py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+          <SectionDivider label="Contact" />
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
             {/* Left Column: contact. + intro + 2x2 circular icon links */}
             <div className="lg:col-span-7">
               <Reveal>
-                <h2 className="font-display text-5xl sm:text-7xl lg:text-[88px] font-bold tracking-[-0.06em] leading-[1.02] text-[#333333]">
-                  contact.
-                </h2>
-                <p className="mt-4 text-lg sm:text-2xl font-light leading-[1.35] text-[#757575] max-w-lg text-justify">
+                <p className="text-lg sm:text-2xl font-light leading-[1.35] text-[#757575] max-w-lg text-justify">
                   {COMPANY_INFO.closingHeadline} Get in touch via our channels or send us an email.
                 </p>
 
@@ -162,7 +161,7 @@ export function FooterContactSection() {
 
       {/* 2. Lower Recessed Email Form Band (#FAFAFA + inset top shadow) */}
       <div className="bg-[#FAFAFA] shadow-[inset_0_1px_4px_rgba(0,0,0,0.1)] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
           <Reveal>
             <h3 className="font-display text-3xl sm:text-[36px] font-light tracking-tight text-[#333333] mb-8">
               Send us an email
@@ -280,7 +279,7 @@ export function FooterContactSection() {
           <ChevronUp className="w-5 h-5" />
         </button>
 
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-[#757575]">
             © {new Date().getFullYear()} {COMPANY_INFO.name}
           </p>

@@ -15,7 +15,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-[#111111] text-white">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 sm:h-[88px] flex items-center justify-between gap-6">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-16 sm:h-[88px] flex items-center justify-between gap-6">
         {/* Left white transparent logo */}
         <a href="#hero" className="flex items-center group">
           <img

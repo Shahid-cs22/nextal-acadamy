@@ -1,6 +1,6 @@
 import { useRef, useState, type MouseEvent, type TouchEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Layers, Megaphone, TrendingUp } from 'lucide-react';
+import { ArrowDownRight, Layers, Megaphone, Share2, TrendingUp } from 'lucide-react';
 import { COMPANY_INFO } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 
@@ -44,7 +44,7 @@ export function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative bg-white border-b border-[#EAEAEA] shadow-[0_2px_12px_rgba(0,0,0,0.03)] overflow-hidden scroll-mt-16 sm:scroll-mt-[88px]"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-20">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 pt-10 pb-14 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-20">
         {/* Top subtle company identity */}
         {/* <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -67,10 +67,10 @@ export function HeroSection() {
             transition={{ duration: 0.2 }}
             className="lg:col-span-4 text-center lg:text-left group block cursor-pointer"
           >
-            <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.04em] text-[#333333] group-hover:text-[#111111] transition-colors">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-none text-[#333333] group-hover:text-[#111111] transition-colors">
               Creative
             </h1>
-            <p className="mt-2.5 sm:mt-3 text-sm sm:text-[17px] leading-relaxed text-[#757575] max-w-xs mx-auto lg:mx-0 text-justify">
+            <p className="mt-3 text-sm sm:text-[17px] leading-relaxed text-[#757575] max-w-[330px] lg:min-h-[84px] mx-auto lg:mx-0 text-justify">
               Brand identity, social creatives, and visual storytelling that turn ideas into brands.
             </p>
           </motion.a>
@@ -79,7 +79,13 @@ export function HeroSection() {
           <div className="lg:col-span-4 flex justify-center">
             <div className="relative h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80 rounded-full border border-[#EAEAEA] bg-[#FAFAFA] shadow-[0_12px_40px_-18px_rgba(0,0,0,0.14)] overflow-hidden select-none">
               {/* Layer 1 (Base): Paid Media, SEO & Analytics (Full Circle) */}
-              <div className="absolute inset-0 z-0 bg-[#F8F9FC] flex items-center px-5 sm:px-7">
+              <div
+                className="absolute inset-0 z-0 flex items-center px-5 sm:px-7"
+                style={{
+                  background:
+                    'radial-gradient(circle at 80% 20%, rgba(79,70,229,0.16), transparent 55%), radial-gradient(circle at 25% 80%, rgba(14,165,233,0.14), transparent 55%), linear-gradient(135deg, #F8FAFC 0%, #EFF4FF 100%)',
+                }}
+              >
                 {/* Architectural analytics grid */}
                 <div
                   className="absolute inset-0 opacity-60"
@@ -112,16 +118,34 @@ export function HeroSection() {
                   />
                 </svg>
 
-                <div className="relative z-10 grid grid-cols-2 w-full items-center gap-4">
+                <div className="relative z-10 grid grid-cols-2 w-full items-start gap-4">
                   {/* Left half of Paid Media (revealed when scrubbing right) */}
-                  <div className="flex flex-col items-start text-left gap-2">
+                  <div className="flex flex-col items-start text-left gap-2.5">
+                    <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
+                      <img
+                        width={80}
+                        height={80}
+                        src="https://img.icons8.com/dotty/80/omnichannel.png"
+                        alt="omnichannel"
+                        className="h-8 w-8 sm:h-9 sm:w-9 object-contain"
+                      />
+                    </div>
                     <span className="inline-flex items-center rounded-full border border-[#D1D5DB] bg-white px-2.5 py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider leading-none text-[#333333]">
                       Google &amp; Meta
                     </span>
-                    <div className="font-mono text-[11px] sm:text-xs leading-snug text-[#555555] space-y-1">
+                    <div className="font-mono text-xs sm:text-[13px] leading-snug text-[#555555] space-y-0.5">
                       <p className="font-semibold text-[#111111]">5.25% CTR</p>
                       <p>AED 200 CPA</p>
                       <p>₹15.49 CPC</p>
+                    </div>
+                    <div className="h-6 flex items-center">
+                      <img
+                        width={48}
+                        height={48}
+                        src="https://img.icons8.com/color/48/google-logo.png"
+                        alt="google-logo"
+                        className="h-6 w-6 object-contain"
+                      />
                     </div>
                   </div>
 
@@ -152,12 +176,12 @@ export function HeroSection() {
               <motion.div
                 animate={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
                 transition={{ type: 'spring', stiffness: 220, damping: 28 }}
-                className="absolute inset-0 z-10 bg-white flex items-center px-5 sm:px-7"
+                style={{
+                  background:
+                    'radial-gradient(circle at 20% 22%, rgba(236,72,153,0.24), transparent 55%), radial-gradient(circle at 82% 78%, rgba(124,58,237,0.22), transparent 55%), radial-gradient(circle at 55% 42%, rgba(245,158,11,0.16), transparent 55%), linear-gradient(135deg, #FFF4F9 0%, #FFFFFF 52%, #F4EEFF 100%)',
+                }}
+                className="absolute inset-0 z-10 flex items-center px-5 sm:px-7"
               >
-                {/* Painterly expressive shapes spanning the full circle */}
-                <div className="absolute -top-8 -left-8 h-44 w-44 rounded-full bg-[#EC4899]/22 blur-xl" />
-                <div className="absolute bottom-0 right-2 h-44 w-44 rounded-full bg-[#7C3AED]/18 blur-xl" />
-                <div className="absolute top-12 left-1/3 h-28 w-28 rounded-full bg-[#F59E0B]/18 blur-lg" />
                 <svg
                   viewBox="0 0 320 320"
                   className="absolute inset-0 h-full w-full pointer-events-none"
@@ -167,7 +191,7 @@ export function HeroSection() {
                   <circle cx="160" cy="160" r="76" fill="none" stroke="#7C3AED" strokeOpacity="0.2" strokeWidth="1" strokeDasharray="5 4" />
                 </svg>
 
-                <div className="relative z-10 grid grid-cols-2 w-full items-center gap-4">
+                <div className="relative z-10 grid grid-cols-2 w-full items-start gap-4">
                   {/* Left half of Social & Brand (visible at 50% split) */}
                   <div className="flex flex-col items-start text-left gap-2.5">
                     <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-[#111111] text-white flex items-center justify-center shadow-xs">
@@ -190,14 +214,50 @@ export function HeroSection() {
                   </div>
 
                   {/* Right half of Social & Brand (revealed when scrubbing left) */}
-                  <div className="flex flex-col items-end text-right gap-2">
+                  <div className="flex flex-col items-end text-right gap-2.5">
+                    <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#FBCFE8] bg-white/90 flex items-center justify-center shadow-xs">
+                      <Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#EC4899]" />
+                    </div>
                     <span className="inline-flex items-center rounded-full border border-[#FBCFE8] bg-white/90 px-2.5 py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider leading-none text-[#EC4899]">
                       Creative Suite
                     </span>
-                    <div className="font-display text-[11px] sm:text-xs font-semibold text-[#333333] leading-snug space-y-1">
-                      <p>Kam Air · 111K</p>
-                      <p>11 Logo Systems</p>
-                      <p className="text-[#7C3AED]">TIM Aerospace</p>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
+                        <img
+                          width={48}
+                          height={48}
+                          src="https://img.icons8.com/color/48/whatsapp--v1.png"
+                          alt="whatsapp--v1"
+                          className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
+                        />
+                      </div>
+                      <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
+                        <img
+                          width={48}
+                          height={48}
+                          src="https://img.icons8.com/color/48/facebook-new.png"
+                          alt="facebook-new"
+                          className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
+                        />
+                      </div>
+                      <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
+                        <img
+                          width={94}
+                          height={94}
+                          src="https://img.icons8.com/3d-fluency/94/meta--v1.png"
+                          alt="meta--v1"
+                          className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
+                        />
+                      </div>
+                      <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
+                        <img
+                          width={48}
+                          height={48}
+                          src="https://img.icons8.com/fluency/48/instagram-new.png"
+                          alt="instagram-new"
+                          className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -227,10 +287,10 @@ export function HeroSection() {
             transition={{ duration: 0.2 }}
             className="lg:col-span-4 text-center lg:text-right group block cursor-pointer"
           >
-            <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#333333] group-hover:text-[#111111] transition-colors">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-none text-[#333333] group-hover:text-[#111111] transition-colors">
               Developing
             </h2>
-            <p className="mt-2.5 sm:mt-3 text-sm sm:text-[17px] leading-relaxed text-[#757575] max-w-xs mx-auto lg:ml-auto lg:mr-0 text-justify">
+            <p className="mt-3 text-sm sm:text-[17px] leading-relaxed text-[#757575] max-w-[330px] lg:min-h-[84px] mx-auto lg:ml-auto lg:mr-0 text-justify">
               Mobile apps, enterprise software, web platforms, and performance marketing.
             </p>
           </motion.a>

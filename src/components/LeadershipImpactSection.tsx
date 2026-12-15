@@ -8,7 +8,7 @@ const STAT_ICONS: LucideIcon[] = [Play, Eye, Target, Layers];
 export function LeadershipImpactSection() {
   return (
     <section id="achievement" className="py-16 sm:py-24 bg-white scroll-mt-16 sm:scroll-mt-[88px]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
         <SectionDivider label="LEADERSHIP & VERIFIED IMPACT" />
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
