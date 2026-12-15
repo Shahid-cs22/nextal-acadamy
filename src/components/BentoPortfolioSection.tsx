@@ -1,5 +1,11 @@
-import { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useMemo, useRef, useState } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion';
 import {
   ArrowUpRight,
   Search,
@@ -48,6 +54,70 @@ function getCategoryIcon(category: ProjectCategory) {
   }
 }
 
+function ProjectCardInner({ project }: { project: PortfolioProject }) {
+  return (
+    <>
+      {project.image && (
+        <div className="relative h-52 bg-[#F5F6F8] p-3 border-b border-[#F0F0F0] overflow-hidden">
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            className="h-full w-full object-cover object-top rounded-sm transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
+
+      <div className="p-5 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="font-display text-[17px] font-semibold text-[#333333] group-hover:text-[#111111] truncate">
+            {project.title}
+          </h3>
+          <p className="mt-1 text-[13px] text-[#757575] truncate">
+            {project.subCategory}
+            {project.metrics?.[0]
+              ? ` · ${project.metrics[0].value} ${project.metrics[0].label}`
+              : ''}
+          </p>
+        </div>
+        <ArrowUpRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#111111] shrink-0 transition-colors" />
+      </div>
+    </>
+  );
+}
+
+interface MobileStickyProjectCardProps {
+  project: PortfolioProject;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  onSelect: (project: PortfolioProject) => void;
+}
+
+function MobileStickyProjectCard({
+  project,
+  index,
+  total,
+  progress,
+  onSelect,
+}: MobileStickyProjectCardProps) {
+  const start = total > 1 ? index / total : 0;
+  const scale = useTransform(progress, [start, 1], [1, 0.95]);
+  const topOffset = 76 + (index % 4) * 8;
+
+  return (
+    <div style={{ top: `${topOffset}px` }} className="sticky mb-5 last:mb-0">
+      <motion.article
+        style={{ scale, transformOrigin: 'top center' }}
+        onClick={() => onSelect(project)}
+        className="group cursor-pointer rounded-xl border border-[#EAEAEA] bg-white shadow-[0_10px_28px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col justify-between"
+      >
+        <ProjectCardInner project={project} />
+      </motion.article>
+    </div>
+  );
+}
+
 interface BentoPortfolioSectionProps {
   onSelectProject: (project: PortfolioProject) => void;
 }
@@ -55,6 +125,11 @@ interface BentoPortfolioSectionProps {
 export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All Projects');
   const [searchQuery, setSearchQuery] = useState('');
+  const mobileStackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: mobileScrollProgress } = useScroll({
+    target: mobileStackRef,
+    offset: ['start start', 'end end'],
+  });
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -175,11 +250,27 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
           </div>
         )}
 
-        {/* Adham Dannaway-inspired 3-Column Framed White Cards */}
+        {/* Mobile Sticky Scroll Stacking Cards (< 640px) */}
+        {richShowcaseProjects.length > 0 && (
+          <div ref={mobileStackRef} className="sm:hidden pb-4">
+            {richShowcaseProjects.map((project, idx) => (
+              <MobileStickyProjectCard
+                key={project.id}
+                project={project}
+                index={idx}
+                total={richShowcaseProjects.length}
+                progress={mobileScrollProgress}
+                onSelect={onSelectProject}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Tablet & Desktop 2/3-Column Framed White Cards (>= 640px) */}
         {richShowcaseProjects.length > 0 && (
           <motion.div
             layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"
+            className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"
           >
             <AnimatePresence mode="popLayout">
               {richShowcaseProjects.map((project, idx) => (
@@ -193,33 +284,7 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
                   onClick={() => onSelectProject(project)}
                   className="group cursor-pointer rounded-lg border border-[#EAEAEA] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 hover:shadow-[0_14px_28px_rgba(0,0,0,0.1)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
                 >
-                  {/* Top ~65% framed preview */}
-                  {project.image && (
-                    <div className="relative h-52 bg-[#F5F6F8] p-3 border-b border-[#F0F0F0] overflow-hidden">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top rounded-sm transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  )}
-
-                  {/* Minimalist Card Footer: Title + 1-line category/metric */}
-                  <div className="p-5 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="font-display text-[17px] font-semibold text-[#333333] group-hover:text-[#111111] truncate">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1 text-[13px] text-[#757575] truncate">
-                        {project.subCategory}
-                        {project.metrics?.[0]
-                          ? ` · ${project.metrics[0].value} ${project.metrics[0].label}`
-                          : ''}
-                      </p>
-                    </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#111111] shrink-0 transition-colors" />
-                  </div>
+                  <ProjectCardInner project={project} />
                 </motion.article>
               ))}
             </AnimatePresence>
