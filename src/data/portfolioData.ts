@@ -263,7 +263,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     subCategory: 'Social Media Creatives',
     pdfPage: 'Page 7',
     featuredSize: 'standard',
-    image: '/assets/pdf/page-7.png',
+    image: '/assets/projects/kam-air-social.webp',
+    gallery: ['/assets/projects/kam-air-social.webp', '/assets/pdf/page-7.png'],
     summary:
       'Airline social media management and route campaign creatives covering Kabul to Delhi, Doha, Riyadh, and Kam Air Cargo.',
     highlights: [
@@ -324,7 +325,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     subCategory: 'Social Media Creatives',
     pdfPage: 'Page 8',
     featuredSize: 'standard',
-    image: '/assets/pdf/page-8.png',
+    image: '/assets/projects/viaridez-social.jpg',
+    gallery: ['/assets/projects/viaridez-social.jpg', '/assets/pdf/page-8.png'],
     summary:
       'UAE & Kuwait employee transportation and tech-driven fleet social media creatives.',
     highlights: [
@@ -342,6 +344,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     pdfPage: 'Page 12',
     featuredSize: 'standard',
     image: '/assets/pdf/page-12.png',
+    gallery: [
+      '/assets/pdf/page-12.png',
+      '/assets/projects/al-qowa-al-khadra.jpg',
+      '/assets/projects/gcavalli-logo.jpg',
+      '/assets/projects/aerospares-logo.jpg',
+    ],
     summary:
       'Custom brand marks and logotypes designed across logistics, aviation spares, commercial brokerage, education, and F&B.',
     highlights: LOGO_DESIGN_BRANDS,
@@ -397,7 +405,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     subCategory: 'Social Media Creatives',
     pdfPage: 'Page 8',
     featuredSize: 'standard',
-    image: '/assets/pdf/page-8.png',
+    image: '/assets/projects/ababeel-legal-social.jpg',
+    gallery: ['/assets/projects/ababeel-legal-social.jpg', '/assets/pdf/page-8.png'],
     summary:
       'UAE legal and business consultancy social media creatives covering freelancing, corporate shares, and property regulations.',
     highlights: [
@@ -408,6 +417,87 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Posts', value: '31' },
     ],
     contactInfo: ['ababeellegal.com', 'info@ababeellegal.com', '+971567996644'],
+  },
+  {
+    id: 'social-goridez-delivery',
+    title: 'GoRidez Delivery (توصيل)',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 6',
+    featuredSize: 'standard',
+    image: '/assets/projects/goridez-delivery-social.jpg',
+    summary:
+      'Logistics and parcel delivery social media campaign creatives highlighting real-time package tracking and AI-powered route planning.',
+    contactInfo: ['goridezdelivery.com', 'info@goridezdelivery.com'],
+  },
+  {
+    id: 'social-evercharge',
+    title: 'Evercharge Solar',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 6',
+    featuredSize: 'standard',
+    image: '/assets/projects/evercharge-social.jpg',
+    summary:
+      'Clean energy and solar power social media creatives focused on residential and commercial electricity savings.',
+    contactInfo: ['evercharge.one'],
+  },
+  {
+    id: 'social-pioneer-college',
+    title: 'Pioneer Kumaraswamy College',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 6',
+    featuredSize: 'standard',
+    image: '/assets/projects/pioneer-college-social.jpg',
+    summary:
+      'Educational institution social media campaign creatives spanning admissions, student inspiration, and campus milestones.',
+    contactInfo: ['pkc.edu.in'],
+  },
+  {
+    id: 'social-pioneer-school',
+    title: 'The Pioneer School',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 6',
+    featuredSize: 'standard',
+    image: '/assets/projects/pioneer-school-social.jpg',
+    summary:
+      'School admissions, scholarship announcements, festival creatives, and inter-house debate campaigns.',
+  },
+  {
+    id: 'social-hariesh-krishnamurthy',
+    title: 'Hariesh Krishnamurthy',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 6',
+    featuredSize: 'standard',
+    image: '/assets/projects/hariesh-krishnamurthy-social.jpg',
+    summary:
+      'Gardening, sustainability, and community social media creatives and festival campaigns.',
+    contactInfo: ['harieshkrishnamurthy.com'],
+  },
+  {
+    id: 'social-kumari-solar',
+    title: 'Kumari Solar',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 6',
+    featuredSize: 'standard',
+    image: '/assets/projects/kumari-solar-social.jpg',
+    summary:
+      'Regional Tamil solar installation showcases and residential/commercial clean energy campaign creatives.',
+  },
+  {
+    id: 'social-urjamithra',
+    title: 'Urjamithra Solar',
+    category: 'Design',
+    subCategory: 'Social Media Creatives',
+    pdfPage: 'Page 6',
+    featuredSize: 'standard',
+    image: '/assets/projects/urjamithra-social.jpg',
+    summary:
+      'Regional Malayalam solar engineering, installation, and festive brand awareness creatives.',
   },
   {
     id: 'perf-waves-it',
@@ -497,39 +587,24 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
   },
 
-  // App Works (PDF Page 3 — 8 entries)
-  { id: 'app-random-panda', title: 'Random Panda', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
-  { id: 'app-youbuilt', title: 'Youbuilt', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
-  { id: 'app-lms', title: 'LMS App', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
-  { id: 'app-cab-booking', title: 'Cab Booking', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
-  { id: 'app-audio-streaming', title: 'Audio Streaming App', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
-  { id: 'app-ecommerce-1', title: 'Ecommerce App', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
-  { id: 'app-ecommerce-2', title: 'Ecommerce App', category: 'Apps', subCategory: 'App Works (Entry 2)', pdfPage: 'Page 3' },
-  { id: 'app-blockchain', title: 'Blockchain Based App', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3' },
+  // App Works
+  { id: 'app-random-panda', title: 'Random Panda', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3', image: '/assets/projects/random-panda.jpg' },
+  { id: 'app-youbuilt', title: 'Youbuilt', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3', image: '/assets/projects/youbuilt.jpg' },
 
-  // Software Works (PDF Page 4 — 10 entries)
-  { id: 'sw-kdisc', title: 'K-DISC', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-yip', title: 'Y I P', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-red-cross', title: 'Red Cross Society', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-alsagr', title: 'AlSagr Insurance', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-edge-opticals', title: 'EDGE Opticals', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-stowen', title: 'Stowen', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-accoy', title: 'ACCOY', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-colonel-security', title: 'Colonel Security Service', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-buddy-star', title: 'Buddy Star', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
-  { id: 'sw-hrms', title: 'HR Management System', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4' },
+  // Software Works
+  { id: 'sw-kdisc', title: 'K-DISC', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/kdisc.jpg' },
+  { id: 'sw-yip', title: 'Y I P', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/yip-kdisc.jpg' },
+  { id: 'sw-red-cross', title: 'Red Cross Society', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/red-cross-society.jpg' },
+  { id: 'sw-alsagr', title: 'AlSagr Insurance', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/alsagr-insurance.jpg' },
+  { id: 'sw-edge-opticals', title: 'EDGE Opticals', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/edge-opticals.jpg' },
+  { id: 'sw-stowen', title: 'Stowen', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/stowen.jpg' },
+  { id: 'sw-accoy', title: 'ACCOY', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/accoy.jpg' },
+  { id: 'sw-buddy-star', title: 'Buddy Star', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/buddyuae.jpg' },
+  { id: 'sw-hrms', title: 'HR Management System', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/hr-mentor.jpg' },
 
-  // Website Works (PDF Page 5 — 12 entries)
-  { id: 'web-real-estate', title: 'Real Estate Webiste', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
-  { id: 'web-ecommerce-1', title: 'Ecommerce Website', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
-  { id: 'web-interior-design', title: 'Interior Design', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
-  { id: 'web-technical-service', title: 'Technical Service', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
-  { id: 'web-building-material', title: 'Building Material Brand', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
-  { id: 'web-ecommerce-2', title: 'Ecommerce', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
-  { id: 'web-blockchain-site', title: 'Blockchain Website', category: 'Web Applications', subCategory: 'Website Works', pdfPage: 'Page 5' },
-  { id: 'web-blockchain-1', title: 'Blockchain Based', category: 'Web Applications', subCategory: 'Website Works (Entry 1)', pdfPage: 'Page 5' },
-  { id: 'web-blockchain-2', title: 'Blockchain Based', category: 'Web Applications', subCategory: 'Website Works (Entry 2)', pdfPage: 'Page 5' },
-  { id: 'web-blockchain-3', title: 'Blockchain Based', category: 'Web Applications', subCategory: 'Website Works (Entry 3)', pdfPage: 'Page 5' },
-  { id: 'web-blockchain-4', title: 'Blockchain Based', category: 'Web Applications', subCategory: 'Website Works (Entry 4)', pdfPage: 'Page 5' },
-  { id: 'web-construction', title: 'Construction Company', category: 'Websites', subCategory: 'Website Works', pdfPage: 'Page 5' },
+  // Website Works
+  { id: 'web-ecommerce-1', title: 'Ecommerce Website', category: 'Websites', subCategory: 'Website Works · ACEKO', pdfPage: 'Page 5', image: '/assets/projects/aceko-ecommerce.jpg' },
+  { id: 'web-ecommerce-2', title: 'Ecommerce', category: 'Websites', subCategory: 'Website Works · HALASTARZ', pdfPage: 'Page 5', image: '/assets/projects/halastarz-ecommerce.jpg' },
+  { id: 'web-blockchain-site', title: 'Blockchain Website', category: 'Web Applications', subCategory: 'Website Works · D4U R&I Labs', pdfPage: 'Page 5', image: '/assets/projects/d4u-blockchain.jpg' },
+  { id: 'web-construction', title: 'Construction Company', category: 'Websites', subCategory: 'Website Works · ABC', pdfPage: 'Page 5', image: '/assets/projects/attitude-construction.jpg' },
 ];
