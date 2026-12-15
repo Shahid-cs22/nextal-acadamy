@@ -46,6 +46,7 @@ export const COMPANY_INFO = {
   email: 'info@nextaltechnologies.com',
   website: 'https://nextalmedia.com',
   websiteDisplay: 'nextalmedia.com',
+  instagram: 'https://www.instagram.com/mustafasubuhan',
   whoWeAre:
     'Nextal Academy is a full-service technology and digital solutions company based in India, delivering data-driven strategies that help businesses grow, scale, and stay ahead in competitive markets. We specialize in digital transformation, web and app development, branding, digital marketing, performance marketing, and innovative tech solutions tailored for modern businesses.',
   whoWeAreExtended:
@@ -83,28 +84,33 @@ export const FOUNDER_PROFILE = {
   ],
 };
 
-export const CLIENT_LOGOS: string[] = [
-  'Kam Air',
-  'TIM Aerospace',
-  'Al Hadif Business Setup',
-  'Leisure Travel',
-  'Infinity Travel Holidays',
-  'Prime Pass',
-  'Ridez Delivery',
-  'VIARIDEZ',
-  'GoRidez',
-  'AMANAT',
-  'Hariesh Krishnamurthy',
-  'Ababeel Legal Consultants',
-  'ACEKO',
-  'HR Mentor',
-  'Youbuilt',
-  'STOWEN',
-  'Hexis',
-  'Random Panda',
-  'ACCOY',
-  'OLOI',
-  'Task Berry',
+export interface ClientLogo {
+  name: string;
+  logo: string;
+}
+
+export const CLIENT_LOGOS: ClientLogo[] = [
+  { name: 'Kam Air', logo: '/assets/clients/logo-01.png' },
+  { name: 'TIM Aerospace', logo: '/assets/clients/logo-02.png' },
+  { name: 'Al Hadif Business Setup', logo: '/assets/clients/logo-03.png' },
+  { name: 'Leisure Travel', logo: '/assets/clients/logo-04.png' },
+  { name: 'Infinity Travel Holidays', logo: '/assets/clients/logo-05.png' },
+  { name: 'Prime Pass', logo: '/assets/clients/logo-06.png' },
+  { name: 'Ridez Delivery', logo: '/assets/clients/logo-07.png' },
+  { name: 'VIARIDEZ', logo: '/assets/clients/logo-08.png' },
+  { name: 'GoRidez', logo: '/assets/clients/logo-09.png' },
+  { name: 'AMANAT', logo: '/assets/clients/logo-10.png' },
+  { name: 'Hariesh Krishnamurthy', logo: '/assets/clients/logo-11.png' },
+  { name: 'Ababeel Legal Consultants', logo: '/assets/clients/logo-12.png' },
+  { name: 'ACEKO', logo: '/assets/clients/logo-13.png' },
+  { name: 'HR Mentor', logo: '/assets/clients/logo-14.png' },
+  { name: 'Youbuilt', logo: '/assets/clients/logo-15.png' },
+  { name: 'STOWEN', logo: '/assets/clients/logo-16.png' },
+  { name: 'Hexis', logo: '/assets/clients/logo-17.png' },
+  { name: 'Random Panda', logo: '/assets/clients/logo-18.png' },
+  { name: 'ACCOY', logo: '/assets/clients/logo-19.png' },
+  { name: 'OLOI', logo: '/assets/clients/logo-20.png' },
+  { name: 'Task Berry', logo: '/assets/clients/logo-21.png' },
 ];
 
 export const MANAGEMENT_PILLARS: ManagementPillar[] = [

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Mail, Globe } from 'lucide-react';
+import { Menu, X, Mail, Globe, Instagram } from 'lucide-react';
 import { COMPANY_INFO } from '../data/portfolioData';
 
 const NAV_LINKS = [
@@ -58,6 +58,16 @@ export function Navbar() {
           >
             <Globe className="w-[18px] h-[18px]" />
           </a>
+          <a
+            href={COMPANY_INFO.instagram}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+            className="text-white/90 hover:text-[#757575] transition-colors"
+          >
+            <Instagram className="w-[18px] h-[18px]" />
+          </a>
         </div>
 
         {/* Mobile menu button */}
@@ -105,6 +115,14 @@ export function Navbar() {
                   className="text-xs text-[#9CA3AF] hover:text-white py-1.5"
                 >
                   {COMPANY_INFO.websiteDisplay}
+                </a>
+                <a
+                  href={COMPANY_INFO.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs text-[#9CA3AF] hover:text-white py-1.5"
+                >
+                  Instagram
                 </a>
               </div>
             </div>

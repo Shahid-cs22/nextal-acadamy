@@ -46,7 +46,7 @@ export function HeroSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-20">
         {/* Top subtle company identity */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -55,7 +55,7 @@ export function HeroSection() {
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#757575]">
             {COMPANY_INFO.name} · {COMPANY_INFO.location}
           </p>
-        </motion.div>
+        </motion.div> */}
 
         {/* Adham Dannaway-inspired 3-column Interactive Split Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-6">
@@ -68,7 +68,7 @@ export function HeroSection() {
             className="lg:col-span-4 text-center lg:text-left group block cursor-pointer"
           >
             <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-[-0.04em] text-[#333333] group-hover:text-[#111111] transition-colors">
-              creative
+              Creative
             </h1>
             <p className="mt-2.5 sm:mt-3 text-sm sm:text-[17px] leading-relaxed text-[#757575] max-w-xs mx-auto lg:mx-0 text-justify">
               Brand identity, social creatives, and visual storytelling that turn ideas into brands.
@@ -227,8 +227,8 @@ export function HeroSection() {
             transition={{ duration: 0.2 }}
             className="lg:col-span-4 text-center lg:text-right group block cursor-pointer"
           >
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-[#333333] group-hover:text-[#111111] transition-colors">
-              &lt;engineering&gt;
+            <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#333333] group-hover:text-[#111111] transition-colors">
+              Developing
             </h2>
             <p className="mt-2.5 sm:mt-3 text-sm sm:text-[17px] leading-relaxed text-[#757575] max-w-xs mx-auto lg:ml-auto lg:mr-0 text-justify">
               Mobile apps, enterprise software, web platforms, and performance marketing.
