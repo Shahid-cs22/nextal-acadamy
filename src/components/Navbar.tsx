@@ -14,7 +14,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#111111] text-white">
+    <header className="sticky top-0 z-40 bg-[#111111] text-white border-b border-white/10">
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-16 sm:h-[88px] flex items-center justify-between gap-6">
         {/* Left white transparent logo */}
         <a href="#hero" className="flex items-center group">
@@ -31,7 +31,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="text-[17px] font-light tracking-wide text-white hover:text-[#757575] transition-colors"
+              className="text-[17px] font-light tracking-wide text-white hover:text-[#C084FC] transition-colors"
             >
               {item.label}
             </a>
@@ -44,7 +44,7 @@ export function Navbar() {
             href={`mailto:${COMPANY_INFO.email}`}
             aria-label={`Email ${COMPANY_INFO.email}`}
             title={COMPANY_INFO.email}
-            className="text-white/90 hover:text-[#757575] transition-colors"
+            className="text-white/90 hover:text-[#EC4899] transition-colors"
           >
             <Mail className="w-[18px] h-[18px]" />
           </a>
@@ -54,7 +54,7 @@ export function Navbar() {
             rel="noreferrer"
             aria-label={COMPANY_INFO.websiteDisplay}
             title={COMPANY_INFO.websiteDisplay}
-            className="text-white/90 hover:text-[#757575] transition-colors"
+            className="text-white/90 hover:text-[#C084FC] transition-colors"
           >
             <Globe className="w-[18px] h-[18px]" />
           </a>
@@ -64,7 +64,7 @@ export function Navbar() {
             rel="noreferrer"
             aria-label="Instagram"
             title="Instagram"
-            className="text-white/90 hover:text-[#757575] transition-colors"
+            className="text-white/90 hover:text-[#EC4899] transition-colors"
           >
             <Instagram className="w-[18px] h-[18px]" />
           </a>
@@ -96,7 +96,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-3 py-3 min-h-[44px] flex items-center text-base font-light text-white hover:text-[#757575]"
+                  className="px-3 py-3 min-h-[44px] flex items-center text-base font-light text-white hover:text-[#C084FC]"
                 >
                   {item.label}
                 </a>

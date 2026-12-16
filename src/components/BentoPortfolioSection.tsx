@@ -72,7 +72,7 @@ function ProjectCardInner({ project }: { project: PortfolioProject }) {
 
       <div className="p-5 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-display text-[17px] font-semibold text-[#333333] group-hover:text-[#111111] truncate">
+          <h3 className="font-display text-[17px] font-semibold text-[#333333] group-hover:text-[#7C3AED] transition-colors truncate">
             {project.title}
           </h3>
           <p className="mt-1 text-[13px] text-[#757575] truncate">
@@ -82,7 +82,7 @@ function ProjectCardInner({ project }: { project: PortfolioProject }) {
               : ''}
           </p>
         </div>
-        <ArrowUpRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#111111] shrink-0 transition-colors" />
+        <ArrowUpRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#7C3AED] shrink-0 transition-colors" />
       </div>
     </>
   );
@@ -197,14 +197,14 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
                   className={`relative px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     isActive
                       ? 'text-white'
-                      : 'text-[#757575] hover:text-[#111111] bg-white border border-[#EAEAEA]'
+                      : 'text-[#757575] hover:text-[#7C3AED] bg-white border border-[#EAEAEA] hover:border-[#7C3AED]/30'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="activeFilterPill"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-md bg-[#111111]"
+                      className="absolute inset-0 rounded-md nextal-gradient-bg shadow-[0_4px_14px_rgba(124,58,237,0.28)]"
                     />
                   )}
                   <span className="relative z-10">{tab}</span>
@@ -224,7 +224,7 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search projects..."
                 aria-label="Search portfolio projects"
-                className="w-full rounded-md border border-[#EAEAEA] bg-white pl-10 pr-9 py-2 text-sm text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#333333] transition-colors"
+                className="w-full rounded-md border border-[#EAEAEA] bg-white pl-10 pr-9 py-2 text-sm text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
               />
               {searchQuery && (
                 <button
@@ -298,7 +298,7 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.28, delay: Math.min(idx * 0.03, 0.2) }}
                   onClick={() => onSelectProject(project)}
-                  className="group cursor-pointer rounded-lg border border-[#EAEAEA] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 hover:shadow-[0_14px_28px_rgba(0,0,0,0.1)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
+                  className="group cursor-pointer rounded-lg border border-[#EAEAEA] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 hover:border-[#7C3AED]/35 hover:shadow-[0_14px_28px_rgba(124,58,237,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
                 >
                   <ProjectCardInner project={project} />
                 </motion.article>
@@ -313,7 +313,7 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#EAEAEA] bg-white px-6 py-2.5 text-sm font-medium text-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#7C3AED]/25 bg-white px-6 py-2.5 text-sm font-medium text-[#7C3AED] shadow-[0_2px_10px_rgba(124,58,237,0.08)] hover:border-transparent hover:bg-gradient-to-r hover:from-[#EC4899] hover:via-[#7C3AED] hover:to-[#4F46E5] hover:text-white hover:shadow-[0_8px_22px_rgba(124,58,237,0.28)] transition-all duration-200 cursor-pointer"
             >
               {showAll ? (
                 <>

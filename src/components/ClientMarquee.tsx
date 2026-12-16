@@ -1,7 +1,45 @@
 import { CLIENT_LOGOS } from '../data/portfolioData';
 
+interface MarqueeRowProps {
+  brands: (typeof CLIENT_LOGOS)[number][];
+  reverse?: boolean;
+}
+
+function MarqueeRow({ brands, reverse = false }: MarqueeRowProps) {
+  const doubled = [...brands, ...brands];
+
+  return (
+    <div className="group relative overflow-hidden py-5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      <div
+        className={`flex w-max group-hover:[animation-play-state:paused] ${
+          reverse
+            ? 'animate-[marquee_34s_linear_infinite_reverse]'
+            : 'animate-[marquee_34s_linear_infinite]'
+        }`}
+      >
+        {doubled.map((brand, idx) => (
+          <div
+            key={`${brand.name}-${idx}`}
+            title={brand.name}
+            className="shrink-0 px-6 sm:px-8 flex items-center justify-center"
+          >
+            <img
+              src={brand.logo}
+              alt={brand.name}
+              loading="lazy"
+              className="h-9 sm:h-11 w-auto max-w-[140px] object-contain opacity-75 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 select-none"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ClientMarquee() {
-  const doubled = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
+  const midpoint = Math.ceil(CLIENT_LOGOS.length / 2);
+  const firstRow = CLIENT_LOGOS.slice(0, midpoint);
+  const secondRow = CLIENT_LOGOS.slice(midpoint);
 
   return (
     <section className="relative py-16 sm:py-20 bg-white overflow-hidden">
@@ -19,24 +57,10 @@ export function ClientMarquee() {
           <span className="font-semibold">Partnered with {CLIENT_LOGOS.length} global leaders.</span>
         </h2>
 
-        {/* Gradient edge-masked marquee strip */}
-        <div className="group relative overflow-hidden border-y border-[#EAEAEA] py-6 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-          <div className="flex w-max animate-[marquee_42s_linear_infinite] group-hover:[animation-play-state:paused]">
-            {doubled.map((brand, idx) => (
-              <div
-                key={`${brand.name}-${idx}`}
-                title={brand.name}
-                className="shrink-0 px-6 sm:px-8 flex items-center justify-center"
-              >
-                <img
-                  src={brand.logo}
-                  alt={brand.name}
-                  loading="lazy"
-                  className="h-9 sm:h-11 w-auto max-w-[140px] object-contain opacity-75 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 select-none"
-                />
-              </div>
-            ))}
-          </div>
+        {/* Dual opposing gradient edge-masked marquee strips */}
+        <div className="border-y border-[#EAEAEA] divide-y divide-[#F2F2F2]">
+          <MarqueeRow brands={firstRow} />
+          <MarqueeRow brands={secondRow} reverse />
         </div>
       </div>
     </section>

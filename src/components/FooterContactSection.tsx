@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ChevronUp,
   Globe,
@@ -6,8 +6,6 @@ import {
   MapPin,
   Sparkles,
   CheckCircle2,
-  Copy,
-  Check,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/portfolioData';
 import { Reveal } from './Reveal';
@@ -25,10 +23,61 @@ export function FooterContactSection() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const scrollFrameRef = useRef<number | null>(null);
+
+  const cancelScrollToTop = () => {
+    if (scrollFrameRef.current !== null) {
+      cancelAnimationFrame(scrollFrameRef.current);
+      scrollFrameRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => cancelScrollToTop();
+  }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    cancelScrollToTop();
+    const startY = window.scrollY;
+    if (startY <= 0) return;
+
+    const duration = Math.min(4200, Math.max(2600, startY * 0.85));
+    const startTime = performance.now();
+
+    const stopOnUserInput = () => {
+      cancelScrollToTop();
+      cleanupListeners();
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener('wheel', stopOnUserInput);
+      window.removeEventListener('touchstart', stopOnUserInput);
+      window.removeEventListener('keydown', stopOnUserInput);
+    };
+
+    window.addEventListener('wheel', stopOnUserInput, { passive: true });
+    window.addEventListener('touchstart', stopOnUserInput, { passive: true });
+    window.addEventListener('keydown', stopOnUserInput, { passive: true });
+
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const nextY = startY * (1 - easeInOutCubic(progress));
+
+      window.scrollTo({ top: nextY, behavior: 'instant' });
+
+      if (progress < 1) {
+        scrollFrameRef.current = requestAnimationFrame(step);
+      } else {
+        scrollFrameRef.current = null;
+        cleanupListeners();
+      }
+    };
+
+    scrollFrameRef.current = requestAnimationFrame(step);
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -43,16 +92,6 @@ export function FooterContactSection() {
     );
     window.location.href = `mailto:${COMPANY_INFO.email}?subject=${subject}&body=${body}`;
     setSubmitted(true);
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(COMPANY_INFO.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard API may be unavailable in restricted contexts
-    }
   };
 
   return (
@@ -185,7 +224,7 @@ export function FooterContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full h-12 px-4 rounded-lg bg-white border border-[#949494] shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#111111]"
+                    className="w-full h-12 px-4 rounded-lg bg-white border border-[#D4D4D8] shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
                   />
                 </div>
 
@@ -204,7 +243,7 @@ export function FooterContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full h-12 px-4 rounded-lg bg-white border border-[#949494] shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#111111]"
+                    className="w-full h-12 px-4 rounded-lg bg-white border border-[#D4D4D8] shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
                   />
                 </div>
               </div>
@@ -224,35 +263,17 @@ export function FooterContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us about your project or enquiry..."
-                  className="w-full h-[148px] p-4 rounded-lg bg-white border border-[#949494] shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#111111]"
+                  className="w-full h-[148px] p-4 rounded-lg bg-white border border-[#D4D4D8] shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
                 />
+              </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#757575] hover:text-[#111111] transition-colors cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        Copied {COMPANY_INFO.email}
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        Copy {COMPANY_INFO.email}
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="submit"
-                    className="h-12 px-7 rounded-lg bg-[#333333] hover:bg-[#111111] text-white font-semibold text-[17px] border border-[#333333] transition-colors cursor-pointer"
-                  >
-                    Send email
-                  </button>
-                </div>
+              <div className="md:col-span-2 mt-2 flex justify-center">
+                <button
+                  type="submit"
+                  className="h-12 px-7 rounded-lg nextal-gradient-bg hover:opacity-95 shadow-[0_6px_18px_rgba(124,58,237,0.28)] hover:shadow-[0_10px_24px_rgba(124,58,237,0.36)] text-white font-semibold text-[17px] transition-all cursor-pointer"
+                >
+                  Send email
+                </button>
               </div>
             </form>
 
@@ -274,7 +295,7 @@ export function FooterContactSection() {
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="absolute left-1/2 -translate-x-1/2 -top-6 h-12 w-28 rounded-t-full bg-[#F5F5F5] border-t border-l border-r border-[#E2E2E2] flex items-center justify-center text-[#757575] hover:text-[#111111] transition-colors cursor-pointer"
+          className="absolute left-1/2 -translate-x-1/2 -top-6 h-12 w-28 rounded-t-full bg-[#F5F5F5] border-t border-l border-r border-[#E2E2E2] flex items-center justify-center text-[#757575] hover:text-[#7C3AED] transition-colors cursor-pointer"
         >
           <ChevronUp className="w-5 h-5" />
         </button>

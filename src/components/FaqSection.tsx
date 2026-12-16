@@ -25,7 +25,13 @@ export function FaqSection() {
             const isOpen = openId === item.id;
             return (
               <Reveal key={item.id} delay={idx * 0.04}>
-                <div className="rounded-xl border border-[#EAEAEA] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] overflow-hidden transition-colors hover:border-[#D4D4D8]">
+                <div
+                  className={`rounded-xl border bg-white overflow-hidden transition-all duration-200 ${
+                    isOpen
+                      ? 'border-[#7C3AED]/40 shadow-[0_8px_24px_rgba(124,58,237,0.08)]'
+                      : 'border-[#EAEAEA] shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:border-[#7C3AED]/30'
+                  }`}
+                >
                   <button
                     type="button"
                     onClick={() => toggleItem(item.id)}
@@ -34,7 +40,11 @@ export function FaqSection() {
                     className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
                     <span className="flex items-center gap-3 min-w-0">
-                      <span className="font-mono text-xs text-[#9CA3AF] shrink-0">
+                      <span
+                        className={`font-mono text-xs shrink-0 transition-colors ${
+                          isOpen ? 'text-[#7C3AED] font-semibold' : 'text-[#9CA3AF]'
+                        }`}
+                      >
                         0{idx + 1}
                       </span>
                       <span className="font-display text-sm sm:text-base font-semibold text-[#333333]">
@@ -42,7 +52,13 @@ export function FaqSection() {
                       </span>
                     </span>
 
-                    <span className="h-8 w-8 rounded-full border border-[#EAEAEA] bg-[#FAFAFA] flex items-center justify-center text-[#333333] shrink-0">
+                    <span
+                      className={`h-8 w-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        isOpen
+                          ? 'bg-[#7C3AED] border-[#7C3AED] text-white'
+                          : 'border-[#EAEAEA] bg-[#FAFAFA] text-[#333333]'
+                      }`}
+                    >
                       {isOpen ? (
                         <Minus className="w-3.5 h-3.5" />
                       ) : (

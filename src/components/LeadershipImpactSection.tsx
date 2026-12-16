@@ -1,9 +1,54 @@
-import { Play, Eye, Target, Layers, type LucideIcon } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
 import { SOCIAL_MANAGED_BRANDS, VERIFIED_IMPACT_STATS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 import { SectionDivider } from './SectionDivider';
 
-const STAT_ICONS: LucideIcon[] = [Play, Eye, Target, Layers];
+function AnimatedStatValue({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const match = value.match(/^([\d,]+)(.*)$/);
+  const isNumeric = Boolean(match);
+  const target = match ? Number(match[1].replace(/,/g, '')) : 0;
+  const hasCommas = match ? match[1].includes(',') : false;
+  const suffix = match ? match[2] : '';
+
+  const [displayValue, setDisplayValue] = useState(0);
+
+  useEffect(() => {
+    if (!isInView || !isNumeric) return;
+
+    let frameId = 0;
+    const duration = 1600;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(progress >= 1 ? target : Math.round(target * eased));
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [isInView, isNumeric, target]);
+
+  if (!match) {
+    return <span ref={ref}>{value}</span>;
+  }
+
+  const formatted = hasCommas ? displayValue.toLocaleString('en-US') : String(displayValue);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
 
 export function LeadershipImpactSection() {
   return (
@@ -12,18 +57,13 @@ export function LeadershipImpactSection() {
         <SectionDivider label="LEADERSHIP & VERIFIED IMPACT" />
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-          {VERIFIED_IMPACT_STATS.map((stat, idx) => {
-            const Icon = STAT_ICONS[idx % STAT_ICONS.length];
-            return (
-              <Reveal key={stat.label} delay={idx * 0.06}>
-                <div className="h-full rounded-xl border border-[#EAEAEA] bg-white p-4 sm:p-6 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)] transition-all duration-200 flex flex-col justify-between">
-                  <div>
-                    <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-[#F5F6F8] border border-[#EAEAEA] flex items-center justify-center mb-3 sm:mb-4">
-                      <Icon className="w-4 h-4 text-[#333333]" />
-                    </div>
-                    <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111]">
-                      {stat.value}
-                    </p>
+          {VERIFIED_IMPACT_STATS.map((stat, idx) => (
+            <Reveal key={stat.label} delay={idx * 0.06}>
+              <div className="h-full rounded-xl border border-[#EAEAEA] bg-white p-4 sm:p-6 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:-translate-y-1 hover:border-[#7C3AED]/35 hover:shadow-[0_12px_28px_rgba(124,58,237,0.1)] transition-all duration-200 flex flex-col justify-between">
+                <div className="text-center">
+                  <p className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111]">
+                    <AnimatedStatValue value={stat.value} />
+                  </p>
                     <h3 className="mt-1 sm:mt-1.5 font-display text-xs sm:text-sm font-semibold text-[#333333] leading-snug">
                       {stat.label}
                     </h3>
@@ -33,8 +73,7 @@ export function LeadershipImpactSection() {
                   </p>
                 </div>
               </Reveal>
-            );
-          })}
+          ))}
         </div>
 
         {/* 14 Managed Social Media Brands Roster */}
@@ -50,7 +89,7 @@ export function LeadershipImpactSection() {
                   solar, mobility, and education.
                 </p>
               </div>
-              <span className="text-xs font-mono text-[#757575] bg-white border border-[#EAEAEA] px-3 py-1 rounded-md self-start sm:self-auto">
+              <span className="text-xs font-mono text-[#7C3AED] bg-[#F5F3FF] border border-[#7C3AED]/20 px-3 py-1 rounded-md self-start sm:self-auto font-medium">
                 14 Active Brands
               </span>
             </div>
@@ -59,7 +98,7 @@ export function LeadershipImpactSection() {
               {SOCIAL_MANAGED_BRANDS.map((brand) => (
                 <div
                   key={brand}
-                  className="rounded-md border border-[#EAEAEA] bg-white px-3 py-2 text-xs font-medium text-[#333333] text-center"
+                  className="rounded-md border border-[#EAEAEA] bg-white px-3 py-2 text-xs font-medium text-[#333333] text-center hover:border-[#7C3AED]/40 hover:text-[#7C3AED] transition-colors"
                 >
                   <span className="truncate block">{brand}</span>
                 </div>
