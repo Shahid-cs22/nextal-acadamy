@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { ACADEMY_PROGRAMS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 import { SectionDivider } from './SectionDivider';
@@ -17,13 +17,6 @@ export function AcademyProgramsSection() {
             <Reveal key={program.id} delay={idx * 0.07}>
               <article className="h-full rounded-2xl border border-[#EAEAEA] nextal-ambient-card p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.04)] hover:-translate-y-1 hover:border-[#7C3AED]/35 hover:shadow-[0_14px_32px_rgba(124,58,237,0.1)] transition-all duration-200 flex flex-col justify-between">
                 <div>
-                  <div className="mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#757575]">
-                      <Clock className="w-3.5 h-3.5 text-[#7C3AED]" />
-                      {program.duration} · {program.format}
-                    </span>
-                  </div>
-
                   <h3 className="font-display text-xl sm:text-2xl font-bold text-[#111111] leading-snug">
                     {program.title}
                   </h3>

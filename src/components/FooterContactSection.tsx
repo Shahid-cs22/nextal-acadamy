@@ -103,18 +103,20 @@ export function FooterContactSection() {
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
           <SectionDivider label="Contact" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column: Editorial Intro + Contact Channel Cards + Unclipped Brand Strip */}
-            <div className="lg:col-span-5">
-              <Reveal>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111111] leading-snug">
-                  {COMPANY_INFO.closingHeadline}
-                </h3>
-                <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#757575] text-justify">
-                  Get in touch via our direct channels or send us a message to start a project.
-                </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            {/* Left Column: Editorial Intro + Contact Channel Cards */}
+            <div className="lg:col-span-5 flex flex-col">
+              <Reveal className="h-full flex flex-col justify-between">
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111111] leading-snug">
+                    {COMPANY_INFO.closingHeadline}
+                  </h3>
+                  <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#757575] text-justify">
+                    Get in touch via our direct channels or send us a message to start a project.
+                  </p>
+                </div>
 
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                <div className="mt-6 flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
                     className="group flex items-center gap-3.5 rounded-xl border border-[#EAEAEA] nextal-ambient-card-subtle px-4 py-3.5 hover:border-[#EC4899]/40 hover:shadow-[0_8px_20px_rgba(236,72,153,0.08)] transition-all duration-200 min-w-0"
@@ -179,33 +181,23 @@ export function FooterContactSection() {
                     </div>
                   </div>
                 </div>
-
-                {/* Unclipped Brand Identity Strip */}
-                <div className="mt-6 pt-5 border-t border-[#EAEAEA] flex items-center justify-between gap-4">
-                  <img
-                    src="/assets/nextal-academy-logo.webp"
-                    alt="Nextal Academy"
-                    className="h-10 w-auto object-contain"
-                  />
-                  <span className="text-[11px] font-mono text-[#757575]">
-                    India · UAE · GCC
-                  </span>
-                </div>
               </Reveal>
             </div>
 
             {/* Right Column: Ambient Email Enquiry Form Card */}
-            <div className="lg:col-span-7">
-              <Reveal delay={0.08}>
-                <div className="rounded-2xl border border-[#EAEAEA] nextal-ambient-card p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
-                    Send us an email
-                  </h3>
-                  <p className="mt-1.5 text-sm text-[#757575] mb-6">
-                    Tell us about your software, web, branding, or growth goals.
-                  </p>
+            <div className="lg:col-span-7 flex flex-col">
+              <Reveal delay={0.08} className="h-full">
+                <div className="h-full flex flex-col justify-between rounded-2xl border border-[#EAEAEA] nextal-ambient-card p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+                  <div>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+                      Send us an email
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[#757575] mb-6">
+                      Tell us about your software, web, branding, or growth goals.
+                    </p>
+                  </div>
 
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} className="flex-1 flex flex-col justify-between space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label
