@@ -26,7 +26,7 @@ export function FaqSection() {
             return (
               <Reveal key={item.id} delay={idx * 0.04}>
                 <div
-                  className={`rounded-xl border bg-white overflow-hidden transition-all duration-200 ${
+                  className={`rounded-2xl border nextal-ambient-card-subtle overflow-hidden transition-all duration-200 ${
                     isOpen
                       ? 'border-[#7C3AED]/40 shadow-[0_8px_24px_rgba(124,58,237,0.08)]'
                       : 'border-[#EAEAEA] shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:border-[#7C3AED]/30'

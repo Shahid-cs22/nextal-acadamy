@@ -49,56 +49,60 @@ function HorizontalPillarCard({
   icon: Icon,
 }: HorizontalPillarCardProps) {
   return (
-    <div id={pillar.id} className="w-full shrink-0 px-2 sm:px-3 scroll-mt-24 lg:scroll-mt-28">
-      <article className="relative rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA] p-5 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-all duration-200 hover:border-[#7C3AED]/35 hover:shadow-[0_14px_32px_rgba(124,58,237,0.09)] overflow-hidden">
+    <div id={pillar.id} className="w-full shrink-0 px-2 sm:px-3 flex scroll-mt-24 lg:scroll-mt-28">
+      <article className="relative h-full w-full flex flex-col justify-between rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA] p-5 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-all duration-200 hover:border-[#7C3AED]/35 hover:shadow-[0_14px_32px_rgba(124,58,237,0.09)] overflow-hidden">
         <div className="absolute -top-12 -right-12 h-44 w-44 rounded-full bg-[#EC4899]/15 blur-2xl pointer-events-none" />
         <div className="absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#7C3AED]/15 blur-2xl pointer-events-none" />
 
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-5">
-            <div
-              className={`h-10 w-10 rounded-lg border flex items-center justify-center ${PILLAR_ACCENTS[index % PILLAR_ACCENTS.length]
-                }`}
-            >
-              <Icon className="w-4 h-4" />
+        <div className="relative z-10 flex-1 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-3 mb-5">
+              <div
+                className={`h-10 w-10 rounded-lg border flex items-center justify-center ${PILLAR_ACCENTS[index % PILLAR_ACCENTS.length]
+                  }`}
+              >
+                <Icon className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-[11px] font-mono text-[#7C3AED] font-semibold block">
+                  0{index + 1} / 0{total}
+                </span>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-[#757575]">
+                  {pillar.roleLabel}
+                </p>
+              </div>
             </div>
-            <div>
-              <span className="text-[11px] font-mono text-[#7C3AED] font-semibold block">
-                0{index + 1} / 0{total}
-              </span>
-              <p className="text-[11px] font-mono uppercase tracking-wider text-[#757575]">
-                {pillar.roleLabel}
-              </p>
-            </div>
+
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#333333]">
+              {pillar.title}
+            </h3>
+            <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#757575] text-justify">
+              {pillar.description}
+            </p>
           </div>
 
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-[#333333]">
-            {pillar.title}
-          </h3>
-          <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#757575] text-justify">
-            {pillar.description}
-          </p>
+          <div className="mt-5">
+            <ul className="grid sm:grid-cols-3 gap-2.5 border-t border-[#E5E5E5] pt-4">
+              {pillar.responsibilities.map((item) => (
+                <li
+                  key={item}
+                  className="text-xs text-[#555555] rounded-md bg-white/80 border border-[#EAEAEA] px-3 py-2"
+                >
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-          <ul className="mt-5 grid sm:grid-cols-3 gap-2.5 border-t border-[#E5E5E5] pt-4">
-            {pillar.responsibilities.map((item) => (
-              <li
-                key={item}
-                className="text-xs text-[#555555] rounded-md bg-white/80 border border-[#EAEAEA] px-3 py-2"
-              >
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {pillar.expertise.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md bg-white/80 border border-[#EAEAEA] px-2.5 py-1 text-[11px] text-[#757575]"
-              >
-                {tag}
-              </span>
-            ))}
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {pillar.expertise.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-md bg-white/80 border border-[#EAEAEA] px-2.5 py-1 text-[11px] text-[#757575]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </article>
@@ -145,7 +149,7 @@ export function ManagersSection() {
 
         {/* Editorial Founder Spotlight */}
         <Reveal>
-          <div className="mb-14 sm:mb-16 rounded-2xl border border-[#7C3AED]/15 bg-gradient-to-br from-[#FAFAFA] via-white to-[#F5F3FF]/60 p-6 sm:p-8 lg:p-10 shadow-[0_2px_12px_rgba(124,58,237,0.05)]">
+          <div className="mb-14 sm:mb-16 rounded-2xl border border-[#EAEAEA] nextal-ambient-card p-6 sm:p-8 lg:p-10 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 items-center">
               <div className="md:col-span-4 flex flex-col items-center md:items-start">
                 <div className="w-56 sm:w-64 md:w-full max-w-[280px] aspect-square rounded-xl overflow-hidden border border-[#7C3AED]/20 bg-white shadow-[0_14px_34px_-14px_rgba(124,58,237,0.22)]">
@@ -253,7 +257,7 @@ export function ManagersSection() {
         <div className="max-w-4xl mx-auto">
           <div ref={stackRef} className="relative mt-6 sm:mt-8 h-[380vh]">
             <div className="sticky top-16 sm:top-[88px] min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-88px)] flex items-center overflow-hidden">
-              <motion.div style={{ x }} className="flex w-full will-change-transform">
+              <motion.div style={{ x }} className="flex items-stretch w-full will-change-transform">
                 {MANAGEMENT_PILLARS.map((pillar, idx) => (
                   <HorizontalPillarCard
                     key={pillar.id}

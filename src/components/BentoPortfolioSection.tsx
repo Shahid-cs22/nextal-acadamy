@@ -60,7 +60,7 @@ function ProjectCardInner({ project }: { project: PortfolioProject }) {
   return (
     <>
       {project.image && (
-        <div className="relative h-52 bg-[#F5F6F8] p-3 border-b border-[#F0F0F0] overflow-hidden">
+        <div className="relative h-52 bg-white/80 p-3 border-b border-[#EAEAEA]/80 overflow-hidden">
           <img
             src={project.image}
             alt={project.title}
@@ -112,7 +112,7 @@ function MobileStickyProjectCard({
       <motion.article
         style={{ scale, transformOrigin: 'top center' }}
         onClick={() => onSelect(project)}
-        className="group cursor-pointer rounded-xl border border-[#EAEAEA] bg-white shadow-[0_10px_28px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col justify-between"
+        className="group cursor-pointer rounded-2xl border border-[#EAEAEA] nextal-ambient-card-subtle shadow-[0_10px_28px_rgba(0,0,0,0.07)] hover:border-[#7C3AED]/35 overflow-hidden flex flex-col justify-between transition-colors"
       >
         <ProjectCardInner project={project} />
       </motion.article>
@@ -298,7 +298,7 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.28, delay: Math.min(idx * 0.03, 0.2) }}
                   onClick={() => onSelectProject(project)}
-                  className="group cursor-pointer rounded-lg border border-[#EAEAEA] bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] hover:-translate-y-1.5 hover:border-[#7C3AED]/35 hover:shadow-[0_14px_28px_rgba(124,58,237,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
+                  className="group cursor-pointer rounded-2xl border border-[#EAEAEA] nextal-ambient-card-subtle shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 hover:border-[#7C3AED]/35 hover:shadow-[0_14px_28px_rgba(124,58,237,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
                 >
                   <ProjectCardInner project={project} />
                 </motion.article>
