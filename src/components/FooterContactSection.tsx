@@ -6,6 +6,7 @@ import {
   MapPin,
   Sparkles,
   CheckCircle2,
+  Instagram,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/portfolioData';
 import { Reveal } from './Reveal';
@@ -300,8 +301,8 @@ export function FooterContactSection() {
           <ChevronUp className="w-5 h-5" />
         </button>
 
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-[#757575]">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
+          <p className="text-sm text-[#757575] text-center sm:text-left">
             © {new Date().getFullYear()} {COMPANY_INFO.name}
           </p>
 
@@ -316,6 +317,37 @@ export function FooterContactSection() {
               </a>
             ))}
           </nav>
+
+          <div className="flex items-center justify-center sm:justify-end gap-4">
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              aria-label={`Email ${COMPANY_INFO.email}`}
+              title={COMPANY_INFO.email}
+              className="text-[#757575] hover:text-[#EC4899] transition-colors"
+            >
+              <Mail className="w-[18px] h-[18px]" />
+            </a>
+            <a
+              href={COMPANY_INFO.website}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={COMPANY_INFO.websiteDisplay}
+              title={COMPANY_INFO.websiteDisplay}
+              className="text-[#757575] hover:text-[#7C3AED] transition-colors"
+            >
+              <Globe className="w-[18px] h-[18px]" />
+            </a>
+            <a
+              href={COMPANY_INFO.instagram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              title="Instagram"
+              className="text-[#757575] hover:text-[#EC4899] transition-colors"
+            >
+              <Instagram className="w-[18px] h-[18px]" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
