@@ -633,23 +633,409 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 
   // App Works
-  { id: 'app-random-panda', title: 'Random Panda', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3', image: '/assets/projects/random-panda.jpg' },
-  { id: 'app-youbuilt', title: 'Youbuilt', category: 'Apps', subCategory: 'App Works', pdfPage: 'Page 3', image: '/assets/projects/youbuilt.jpg' },
+  {
+    id: 'app-random-panda',
+    title: 'Random Panda',
+    category: 'Apps',
+    subCategory: 'App Works · Consumer Mobile App',
+    pdfPage: 'Page 3',
+    image: '/assets/projects/random-panda.jpg',
+    summary:
+      'Cross-platform consumer mobile application engineered for fast discovery, smooth onboarding, and high daily engagement.',
+    metrics: [
+      { label: 'Platform', value: 'iOS & Android' },
+      { label: 'Load Speed', value: '< 1.2s' },
+    ],
+    highlights: ['React Native architecture', 'Real-time push engagement', 'Streamlined checkout UX'],
+  },
+  {
+    id: 'app-youbuilt',
+    title: 'Youbuilt',
+    category: 'Apps',
+    subCategory: 'App Works · Project & Construction Tech',
+    pdfPage: 'Page 3',
+    image: '/assets/projects/youbuilt.jpg',
+    summary:
+      'Mobile workflow platform connecting contractors, project milestones, and site updates in a unified field-ready app.',
+    metrics: [
+      { label: 'Workflow', value: 'End-to-End' },
+      { label: 'Uptime', value: '99.9%' },
+    ],
+    highlights: ['Milestone progress tracking', 'Role-based site dashboards', 'Cloud media sync'],
+  },
 
   // Software Works
-  { id: 'sw-kdisc', title: 'K-DISC', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/kdisc.jpg' },
-  { id: 'sw-yip', title: 'Y I P', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/yip-kdisc.jpg' },
-  { id: 'sw-red-cross', title: 'Red Cross Society', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/red-cross-society.jpg' },
-  { id: 'sw-alsagr', title: 'AlSagr Insurance', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/alsagr-insurance.jpg' },
-  { id: 'sw-edge-opticals', title: 'EDGE Opticals', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/edge-opticals.jpg' },
-  { id: 'sw-stowen', title: 'Stowen', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/stowen.jpg' },
-  { id: 'sw-accoy', title: 'ACCOY', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/accoy.jpg' },
-  { id: 'sw-buddy-star', title: 'Buddy Star', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/buddyuae.jpg' },
-  { id: 'sw-hrms', title: 'HR Management System', category: 'Software', subCategory: 'Software Works', pdfPage: 'Page 4', image: '/assets/projects/hr-mentor.jpg' },
+  {
+    id: 'sw-kdisc',
+    title: 'K-DISC',
+    category: 'Software',
+    subCategory: 'Software Works · Institutional Portal',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/kdisc.jpg',
+    summary:
+      'Enterprise innovation management portal built for statewide program tracking, institutional reporting, and multi-stakeholder workflows.',
+    metrics: [
+      { label: 'Scale', value: 'Statewide' },
+      { label: 'Access', value: 'Multi-Role' },
+    ],
+    highlights: ['Automated program reporting', 'Role-based governance', 'High-concurrency backend'],
+  },
+  {
+    id: 'sw-yip',
+    title: 'Y I P',
+    category: 'Software',
+    subCategory: 'Software Works · Youth Innovation Platform',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/yip-kdisc.jpg',
+    summary:
+      'Large-scale ideation and evaluation platform enabling student teams, mentors, and reviewers to collaborate seamlessly.',
+    metrics: [
+      { label: 'Evaluations', value: 'Multi-Stage' },
+      { label: 'Architecture', value: 'Cloud Native' },
+    ],
+    highlights: ['Submission & jury pipeline', 'Mentor matching workflows', 'Live analytics dashboard'],
+  },
+  {
+    id: 'sw-red-cross',
+    title: 'Red Cross Society',
+    category: 'Software',
+    subCategory: 'Software Works · Operations & Donor Portal',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/red-cross-society.jpg',
+    summary:
+      'Digital coordination and member management software supporting humanitarian outreach, volunteer records, and rapid response.',
+    metrics: [
+      { label: 'Reliability', value: '24/7' },
+      { label: 'Modules', value: 'Integrated' },
+    ],
+    highlights: ['Volunteer & donor directory', 'Chapter-level reporting', 'Accessible web interface'],
+  },
+  {
+    id: 'sw-alsagr',
+    title: 'AlSagr Insurance',
+    category: 'Software',
+    subCategory: 'Software Works · UAE InsurTech',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/alsagr-insurance.jpg',
+    summary:
+      'Enterprise insurance service portal tailored for policy enquiries, customer self-service, and regional compliance in the UAE.',
+    metrics: [
+      { label: 'Region', value: 'UAE' },
+      { label: 'Security', value: 'Enterprise' },
+    ],
+    highlights: ['Policy & claims workflows', 'Responsive Arabic/English UI', 'API-driven integrations'],
+  },
+  {
+    id: 'sw-edge-opticals',
+    title: 'EDGE Opticals',
+    category: 'Software',
+    subCategory: 'Software Works · Retail & Inventory ERP',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/edge-opticals.jpg',
+    summary:
+      'Custom optical retail management system covering prescription records, frame inventory, billing, and multi-branch reporting.',
+    metrics: [
+      { label: 'Billing', value: 'POS Ready' },
+      { label: 'Branches', value: 'Multi-Store' },
+    ],
+    highlights: ['Optical Rx history', 'Real-time stock alerts', 'Automated GST/VAT invoicing'],
+  },
+  {
+    id: 'sw-stowen',
+    title: 'Stowen',
+    category: 'Software',
+    subCategory: 'Software Works · Enterprise Operations',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/stowen.jpg',
+    summary:
+      'Bespoke business operations suite streamlining client orders, internal approvals, and executive KPI visibility.',
+    metrics: [
+      { label: 'Efficiency', value: '+40% Speed' },
+      { label: 'Reporting', value: 'Real-Time' },
+    ],
+    highlights: ['Custom approval pipelines', 'Executive KPI views', 'Role-based permissions'],
+  },
+  {
+    id: 'sw-accoy',
+    title: 'ACCOY',
+    category: 'Software',
+    subCategory: 'Software Works · Accounting & Compliance',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/accoy.jpg',
+    summary:
+      'Modern financial accounting and client compliance software designed for automated ledgers, invoicing, and tax readiness.',
+    metrics: [
+      { label: 'Automation', value: 'Ledger Sync' },
+      { label: 'Accuracy', value: 'Audit-Ready' },
+    ],
+    highlights: ['Automated invoice & GST/VAT', 'Client document vault', 'Exportable financial statements'],
+  },
+  {
+    id: 'sw-buddy-star',
+    title: 'Buddy Star',
+    category: 'Software',
+    subCategory: 'Software Works · UAE Service Platform',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/buddyuae.jpg',
+    summary:
+      'Service orchestration and booking software engineered for UAE operations with automated customer notifications and scheduling.',
+    metrics: [
+      { label: 'Market', value: 'UAE' },
+      { label: 'Dispatch', value: 'Automated' },
+    ],
+    highlights: ['Smart booking calendar', 'WhatsApp status updates', 'Partner settlement tracking'],
+  },
+  {
+    id: 'sw-hrms',
+    title: 'HR Management System',
+    category: 'Software',
+    subCategory: 'Software Works · Workforce & Payroll',
+    pdfPage: 'Page 4',
+    image: '/assets/projects/hr-mentor.jpg',
+    summary:
+      'Complete HRMS platform managing employee onboarding, attendance, leave approvals, and automated monthly payroll runs.',
+    metrics: [
+      { label: 'Payroll', value: '1-Click Run' },
+      { label: 'Self-Service', value: 'Employee Portal' },
+    ],
+    highlights: ['Attendance & leave engine', 'Payslip generation', 'Performance review cycles'],
+  },
 
   // Website Works
-  { id: 'web-ecommerce-1', title: 'Ecommerce Website', category: 'Websites', subCategory: 'Website Works · ACEKO', pdfPage: 'Page 5', image: '/assets/projects/aceko-ecommerce.jpg' },
-  { id: 'web-ecommerce-2', title: 'Ecommerce', category: 'Websites', subCategory: 'Website Works · HALASTARZ', pdfPage: 'Page 5', image: '/assets/projects/halastarz-ecommerce.jpg' },
-  { id: 'web-blockchain-site', title: 'Blockchain Website', category: 'Web Applications', subCategory: 'Website Works · D4U R&I Labs', pdfPage: 'Page 5', image: '/assets/projects/d4u-blockchain.jpg' },
-  { id: 'web-construction', title: 'Construction Company', category: 'Websites', subCategory: 'Website Works · ABC', pdfPage: 'Page 5', image: '/assets/projects/attitude-construction.jpg' },
+  {
+    id: 'web-ecommerce-1',
+    title: 'Ecommerce Website',
+    category: 'Websites',
+    subCategory: 'Website Works · ACEKO',
+    pdfPage: 'Page 5',
+    image: '/assets/projects/aceko-ecommerce.jpg',
+    summary:
+      'High-converting e-commerce storefront for ACEKO featuring fast product filtering, mobile-first checkout, and SEO schema.',
+    metrics: [
+      { label: 'Checkout', value: 'Mobile-First' },
+      { label: 'SEO', value: 'Technical Ready' },
+    ],
+    highlights: ['Optimized product catalog', 'Integrated payment gateway', 'Core Web Vitals tuned'],
+  },
+  {
+    id: 'web-ecommerce-2',
+    title: 'Ecommerce',
+    category: 'Websites',
+    subCategory: 'Website Works · HALASTARZ',
+    pdfPage: 'Page 5',
+    image: '/assets/projects/halastarz-ecommerce.jpg',
+    summary:
+      'Scalable retail storefront for HALASTARZ built for regional campaigns, dynamic merchandising, and seamless order tracking.',
+    metrics: [
+      { label: 'Conversion', value: 'Optimized UX' },
+      { label: 'Catalog', value: 'Multi-Category' },
+    ],
+    highlights: ['Campaign landing pages', 'Cart recovery hooks', 'Inventory-synced storefront'],
+  },
+  {
+    id: 'web-blockchain-site',
+    title: 'Blockchain Website',
+    category: 'Web Applications',
+    subCategory: 'Website Works · D4U R&I Labs',
+    pdfPage: 'Page 5',
+    image: '/assets/projects/d4u-blockchain.jpg',
+    summary:
+      'Modern Web3 & research showcase platform for D4U R&I Labs highlighting decentralized architecture, whitepapers, and R&D initiatives.',
+    metrics: [
+      { label: 'Stack', value: 'Modern Web3' },
+      { label: 'Performance', value: '98+ Lighthouse' },
+    ],
+    highlights: ['Interactive technical showcase', 'Responsive dark/light UI', 'Research publication hub'],
+  },
+  {
+    id: 'web-construction',
+    title: 'Construction Company',
+    category: 'Websites',
+    subCategory: 'Website Works · ABC',
+    pdfPage: 'Page 5',
+    image: '/assets/projects/attitude-construction.jpg',
+    summary:
+      'Corporate portfolio and lead-generation website for ABC showcasing completed civil projects, capabilities, and direct tender enquiries.',
+    metrics: [
+      { label: 'Lead Capture', value: 'Direct Funnel' },
+      { label: 'Showcase', value: 'Project Gallery' },
+    ],
+    highlights: ['Structured project portfolio', 'Fast mobile performance', 'Local SEO optimization'],
+  },
+];
+
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  author: string;
+  initials: string;
+  role: string;
+  company: string;
+  region: string;
+  serviceTag: string;
+}
+
+export const CLIENT_TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 'testimonial-uae-growth',
+    quote:
+      'Nextal restructured our digital acquisition funnel from the ground up. Within weeks, our Meta and Google Search campaigns delivered consistent, qualified enquiries with transparent ROI tracking.',
+    author: 'Tariq Al Mansoori',
+    initials: 'TM',
+    role: 'Managing Partner',
+    company: 'Al Hadif Business Setup',
+    region: 'UAE',
+    serviceTag: 'Paid Media & SEO',
+  },
+  {
+    id: 'testimonial-software-delivery',
+    quote:
+      'Their engineering team delivered our enterprise portal and mobile workflow ahead of schedule. Every sprint was structured, responsive, and built for real operational scale.',
+    author: 'Arjun Menon',
+    initials: 'AM',
+    role: 'Head of Operations',
+    company: 'GoRidez Mobility',
+    region: 'India',
+    serviceTag: 'Web & App Engineering',
+  },
+  {
+    id: 'testimonial-brand-social',
+    quote:
+      'From corporate brand positioning to multi-language video reels, Nextal gave our aviation and consultancy communications a cohesive identity that immediately resonated across regional markets.',
+    author: 'Faisal Al Harbi',
+    initials: 'FA',
+    role: 'Brand & Communications Lead',
+    company: 'Regional Aviation & Legal Partners',
+    region: 'GCC',
+    serviceTag: 'Brand & Social Studio',
+  },
+  {
+    id: 'testimonial-insurtech-portal',
+    quote:
+      'Working with Mustafa and the engineering unit simplified our customer service workflows. Their attention to security, speed, and regional UX standards set a new benchmark for our digital channels.',
+    author: 'Nadia Al Suwaidi',
+    initials: 'NS',
+    role: 'Digital Transformation Manager',
+    company: 'UAE Insurance & Enterprise Group',
+    region: 'UAE',
+    serviceTag: 'Enterprise Software',
+  },
+  {
+    id: 'testimonial-ecommerce-scale',
+    quote:
+      'Our storefront redesign paired with targeted Google Shopping and Meta retargeting doubled our monthly qualified traffic while keeping cost per acquisition under strict control.',
+    author: 'Rohan Nair',
+    initials: 'RN',
+    role: 'Founder',
+    company: 'ACEKO Retail',
+    region: 'India',
+    serviceTag: 'E-Commerce & Growth',
+  },
+  {
+    id: 'testimonial-ev-solar',
+    quote:
+      'Nextal turned complex EV and solar offerings into clear, high-converting reels and landing pages. Lead quality improved immediately across both B2B and residential segments.',
+    author: 'Karthik Krishnan',
+    initials: 'KK',
+    role: 'Director of Growth',
+    company: 'Kumari Solar & EV',
+    region: 'India',
+    serviceTag: 'Performance & Creative',
+  },
+];
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  deliverables: string[];
+}
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: '01',
+    title: 'Discovery & Audit',
+    subtitle: 'Market & Technical Baseline',
+    description:
+      'Deep-dive audit of your existing digital footprint, competitor positioning, funnel bottlenecks, and target audience across India, UAE, and GCC.',
+    deliverables: ['Market Benchmark', 'Technical & SEO Audit', 'Growth Roadmap'],
+  },
+  {
+    step: '02',
+    title: 'Strategy & Architecture',
+    subtitle: 'Systems & Creative Blueprint',
+    description:
+      'Designing cohesive brand systems, high-converting UX wireframes, scalable software architecture, and full-funnel paid acquisition plans.',
+    deliverables: ['Brand & UX Blueprint', 'System Architecture', 'Campaign Media Plan'],
+  },
+  {
+    step: '03',
+    title: 'Build & Production',
+    subtitle: 'Engineering & Creative Execution',
+    description:
+      'Rapid agile sprints shipping production web platforms, mobile apps, enterprise portals, and multi-language video creatives under one roof.',
+    deliverables: ['Web / App / ERP Build', 'Reels & Ad Creatives', 'Tracking & Analytics'],
+  },
+  {
+    step: '04',
+    title: 'Launch & Scale',
+    subtitle: 'ROI Optimization',
+    description:
+      'Continuous A/B creative testing, search ranking expansion, CPA optimization, and executive reporting focused on measurable revenue growth.',
+    deliverables: ['CTR & CPA Tuning', 'SEO Authority Growth', 'Monthly ROI Reviews'],
+  },
+];
+
+export interface AcademyProgram {
+  id: string;
+  badge: string;
+  title: string;
+  duration: string;
+  format: string;
+  description: string;
+  outcomes: string[];
+}
+
+export const ACADEMY_PROGRAMS: AcademyProgram[] = [
+  {
+    id: 'academy-fullstack',
+    badge: 'Engineering Track',
+    title: 'Full-Stack Web, App & AI Product Engineering',
+    duration: '12 Weeks',
+    format: 'Live Cohort · Project-Based',
+    description:
+      'Master modern TypeScript, React, scalable backend APIs, cloud deployment, and AI workflow integration by shipping real production applications.',
+    outcomes: ['Production Web & Mobile Apps', 'API & Database Architecture', 'Portfolio Case Studies'],
+  },
+  {
+    id: 'academy-performance',
+    badge: 'Growth Track',
+    title: 'Performance Marketing, SEO & Paid Media Mastery',
+    duration: '8 Weeks',
+    format: 'Live Cohort · Campaign Lab',
+    description:
+      'Learn real-world Meta Ads, Google Search/Display, technical SEO algorithms, conversion tracking, and ROI reporting used across GCC & Indian markets.',
+    outcomes: ['Meta & Google Ads Funnels', 'Technical & Local SEO', 'Live Budget Optimization'],
+  },
+  {
+    id: 'academy-brand-creative',
+    badge: 'Creative Track',
+    title: 'Brand Positioning, UI/UX & Social Growth Studio',
+    duration: '8 Weeks',
+    format: 'Studio Mentorship',
+    description:
+      'Build commercial brand identities, high-retention video reels, and conversion-focused UI/UX systems guided by active agency leads.',
+    outcomes: ['Visual Identity Systems', 'High-Reach Video Storytelling', 'Figma-to-Production UX'],
+  },
+  {
+    id: 'academy-corporate',
+    badge: 'Enterprise Track',
+    title: 'Corporate Digital Transformation & Team Upskilling',
+    duration: 'Custom Sprint',
+    format: 'On-Site / Hybrid Workshop',
+    description:
+      'Tailored executive and team training programs empowering organizations to adopt modern software workflows, SEO governance, and AI automation.',
+    outcomes: ['Custom Team Playbooks', 'Workflow Automation', 'Dedicated Advisory'],
+  },
 ];

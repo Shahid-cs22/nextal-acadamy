@@ -18,6 +18,7 @@ import {
   Layers,
   ChevronDown,
   ChevronUp,
+  Loader2,
 } from 'lucide-react';
 import {
   PORTFOLIO_PROJECTS,
@@ -57,15 +58,25 @@ function getCategoryIcon(category: ProjectCategory) {
 }
 
 function ProjectCardInner({ project }: { project: PortfolioProject }) {
+  const [imgLoaded, setImgLoaded] = useState(false);
+
   return (
     <>
       {project.image && (
         <div className="relative h-52 bg-white/80 p-3 border-b border-[#EAEAEA]/80 overflow-hidden">
+          {!imgLoaded && (
+            <div className="absolute inset-3 rounded-sm bg-[#F3F4F6] animate-pulse" />
+          )}
           <img
             src={project.image}
             alt={project.title}
             loading="lazy"
-            className="h-full w-full object-cover object-top rounded-sm transition-transform duration-500 group-hover:scale-[1.03]"
+            decoding="async"
+            onLoad={() => setImgLoaded(true)}
+            onError={() => setImgLoaded(true)}
+            className={`relative h-full w-full object-cover object-top rounded-sm transition-all duration-500 group-hover:scale-[1.03] ${
+              imgLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         </div>
       )}
@@ -124,10 +135,14 @@ interface BentoPortfolioSectionProps {
   onSelectProject: (project: PortfolioProject) => void;
 }
 
+const INITIAL_VISIBLE_COUNT = 6;
+const LOAD_MORE_STEP = 6;
+
 export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All Projects');
   const [searchQuery, setSearchQuery] = useState('');
-  const [showAll, setShowAll] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
   const mobileStackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: mobileScrollProgress } = useScroll({
     target: mobileStackRef,
@@ -162,11 +177,29 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
   const hasSearchQuery = searchQuery.trim().length > 0;
   const visibleProjects = useMemo(
     () =>
-      showAll || hasSearchQuery
+      hasSearchQuery
         ? richShowcaseProjects
-        : richShowcaseProjects.slice(0, 6),
-    [richShowcaseProjects, showAll, hasSearchQuery]
+        : richShowcaseProjects.slice(0, visibleCount),
+    [richShowcaseProjects, visibleCount, hasSearchQuery]
   );
+
+  const hasMore = visibleCount < richShowcaseProjects.length;
+  const remainingCount = Math.max(0, richShowcaseProjects.length - visibleCount);
+
+  const handleToggleLoadMore = () => {
+    if (!hasMore) {
+      setVisibleCount(INITIAL_VISIBLE_COUNT);
+      return;
+    }
+    if (isLoadingMore) return;
+    setIsLoadingMore(true);
+    setTimeout(() => {
+      setVisibleCount((prev) =>
+        Math.min(prev + LOAD_MORE_STEP, richShowcaseProjects.length)
+      );
+      setIsLoadingMore(false);
+    }, 350);
+  };
 
   const catalogProjects = useMemo(
     () => filteredProjects.filter((p) => !p.image && !p.summary && !p.metrics),
@@ -187,12 +220,14 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab;
               return (
-                <button
+                <motion.button
                   key={tab}
                   type="button"
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => {
                     setActiveFilter(tab);
-                    setShowAll(false);
+                    setVisibleCount(INITIAL_VISIBLE_COUNT);
+                    setIsLoadingMore(false);
                   }}
                   className={`relative px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     isActive
@@ -208,7 +243,7 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
                     />
                   )}
                   <span className="relative z-10">{tab}</span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -257,7 +292,8 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
               onClick={() => {
                 setActiveFilter('All Projects');
                 setSearchQuery('');
-                setShowAll(false);
+                setVisibleCount(INITIAL_VISIBLE_COUNT);
+                setIsLoadingMore(false);
               }}
               className="mt-4 rounded-md bg-[#111111] text-white px-4 py-2 text-xs font-semibold hover:bg-[#333333] transition-colors"
             >
@@ -284,49 +320,54 @@ export function BentoPortfolioSection({ onSelectProject }: BentoPortfolioSection
 
         {/* Tablet & Desktop 2/3-Column Framed White Cards (>= 640px) */}
         {visibleProjects.length > 0 && (
-          <motion.div
-            layout
-            className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"
-          >
-            <AnimatePresence mode="popLayout">
-              {visibleProjects.map((project, idx) => (
-                <motion.article
-                  layout
-                  key={project.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.28, delay: Math.min(idx * 0.03, 0.2) }}
-                  onClick={() => onSelectProject(project)}
-                  className="group cursor-pointer rounded-2xl border border-[#EAEAEA] nextal-ambient-card-subtle shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 hover:border-[#7C3AED]/35 hover:shadow-[0_14px_28px_rgba(124,58,237,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
-                >
-                  <ProjectCardInner project={project} />
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+            {visibleProjects.map((project, idx) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: Math.min((idx % LOAD_MORE_STEP) * 0.04, 0.2),
+                }}
+                onClick={() => onSelectProject(project)}
+                className="group cursor-pointer rounded-2xl border border-[#EAEAEA] nextal-ambient-card-subtle shadow-[0_6px_20px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 hover:border-[#7C3AED]/35 hover:shadow-[0_14px_28px_rgba(124,58,237,0.12)] transition-all duration-200 overflow-hidden flex flex-col justify-between"
+              >
+                <ProjectCardInner project={project} />
+              </motion.article>
+            ))}
+          </div>
         )}
 
-        {/* View More / Show Less Toggle */}
-        {richShowcaseProjects.length > 6 && !hasSearchQuery && (
+        {/* Lazy Load More / Show Less Toggle */}
+        {richShowcaseProjects.length > INITIAL_VISIBLE_COUNT && !hasSearchQuery && (
           <div className="mt-10 flex justify-center">
-            <button
+            <motion.button
               type="button"
-              onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#7C3AED]/25 bg-white px-6 py-2.5 text-sm font-medium text-[#7C3AED] shadow-[0_2px_10px_rgba(124,58,237,0.08)] hover:border-transparent hover:bg-gradient-to-r hover:from-[#EC4899] hover:via-[#7C3AED] hover:to-[#4F46E5] hover:text-white hover:shadow-[0_8px_22px_rgba(124,58,237,0.28)] transition-all duration-200 cursor-pointer"
+              disabled={isLoadingMore}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+              onClick={handleToggleLoadMore}
+              className="inline-flex items-center gap-2 rounded-full border border-[#7C3AED]/25 bg-white px-6 py-2.5 text-sm font-medium text-[#7C3AED] shadow-[0_2px_10px_rgba(124,58,237,0.08)] hover:border-transparent hover:bg-gradient-to-r hover:from-[#EC4899] hover:via-[#7C3AED] hover:to-[#4F46E5] hover:text-white hover:shadow-[0_8px_22px_rgba(124,58,237,0.28)] disabled:opacity-75 transition-all duration-200 cursor-pointer"
             >
-              {showAll ? (
+              {isLoadingMore ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Loading projects...
+                </>
+              ) : hasMore ? (
+                <>
+                  View More ({remainingCount})
+                  <ChevronDown className="w-4 h-4" />
+                </>
+              ) : (
                 <>
                   Show Less
                   <ChevronUp className="w-4 h-4" />
                 </>
-              ) : (
-                <>
-                  View More ({richShowcaseProjects.length - 6})
-                  <ChevronDown className="w-4 h-4" />
-                </>
               )}
-            </button>
+            </motion.button>
           </div>
         )}
 

@@ -4,9 +4,12 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ClientMarquee } from './components/ClientMarquee';
 import { ManagersSection } from './components/ManagersSection';
+import { ProcessSection } from './components/ProcessSection';
 import { BentoPortfolioSection } from './components/BentoPortfolioSection';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { LeadershipImpactSection } from './components/LeadershipImpactSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import { AcademyProgramsSection } from './components/AcademyProgramsSection';
 import { FaqSection } from './components/FaqSection';
 import { FooterContactSection } from './components/FooterContactSection';
 import { COMPANY_INFO, type PortfolioProject } from './data/portfolioData';
@@ -65,8 +68,11 @@ export default function App() {
         <HeroSection />
         <ManagersSection />
         <ClientMarquee />
+        <ProcessSection />
         <BentoPortfolioSection onSelectProject={setSelectedProject} />
         <LeadershipImpactSection />
+        <TestimonialsSection />
+        <AcademyProgramsSection />
         <FaqSection />
       </main>
 

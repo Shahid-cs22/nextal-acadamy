@@ -1,6 +1,18 @@
 import { useRef, useState, type MouseEvent, type TouchEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Layers, Megaphone, Share2, TrendingUp } from 'lucide-react';
+import {
+  ArrowDownRight,
+  Facebook,
+  Infinity as InfinityIcon,
+  Instagram,
+  Layers,
+  Megaphone,
+  MessageCircle,
+  Network,
+  Search,
+  Share2,
+  TrendingUp,
+} from 'lucide-react';
 import { COMPANY_INFO } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 
@@ -63,8 +75,9 @@ export function HeroSection() {
           <motion.a
             href="#project"
             onClick={() => setSplitPercent(100)}
-            animate={{ opacity: creativeOpacity }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, x: -24 }}
+            animate={{ opacity: creativeOpacity, x: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 text-center lg:text-left group block cursor-pointer"
           >
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-none text-[#333333] group-hover:text-[#111111] transition-colors">
@@ -76,7 +89,18 @@ export function HeroSection() {
           </motion.a>
 
           {/* Center: Interactive Split Dual-Capability Visual */}
-          <div className="lg:col-span-4 flex justify-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-4 flex justify-center relative"
+          >
+            <motion.div
+              aria-hidden="true"
+              animate={{ scale: [1, 1.05, 1], opacity: [0.35, 0.6, 0.35] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute inset-0 m-auto h-60 w-60 sm:h-76 sm:w-76 lg:h-84 lg:w-84 rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.18)_0%,rgba(236,72,153,0.1)_45%,transparent_72%)] blur-xl"
+            />
             <div className="relative h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80 rounded-full border border-[#EAEAEA] bg-[#FAFAFA] shadow-[0_12px_40px_-18px_rgba(0,0,0,0.14)] overflow-hidden select-none">
               {/* Layer 1 (Base): Paid Media, SEO & Analytics (Full Circle) */}
               <div
@@ -121,14 +145,8 @@ export function HeroSection() {
                 <div className="relative z-10 grid grid-cols-2 w-full items-start gap-4">
                   {/* Left half of Paid Media (revealed when scrubbing right) */}
                   <div className="flex flex-col items-start text-left gap-2.5">
-                    <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
-                      <img
-                        width={80}
-                        height={80}
-                        src="https://img.icons8.com/dotty/80/omnichannel.png"
-                        alt="omnichannel"
-                        className="h-8 w-8 sm:h-9 sm:w-9 object-contain"
-                      />
+                    <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#4F46E5]/20 bg-white flex items-center justify-center shadow-xs">
+                      <Network className="w-4 h-4 sm:w-5 sm:h-5 text-[#4F46E5]" />
                     </div>
                     <span className="inline-flex items-center rounded-full border border-[#D1D5DB] bg-white px-2.5 py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider leading-none text-[#333333]">
                       Google &amp; Meta
@@ -138,14 +156,8 @@ export function HeroSection() {
                       <p>AED 200 CPA</p>
                       <p>₹15.49 CPC</p>
                     </div>
-                    <div className="h-6 flex items-center">
-                      <img
-                        width={48}
-                        height={48}
-                        src="https://img.icons8.com/color/48/google-logo.png"
-                        alt="google-logo"
-                        className="h-6 w-6 object-contain"
-                      />
+                    <div className="h-7 w-7 rounded-lg border border-[#EAEAEA] bg-white flex items-center justify-center shadow-xs">
+                      <Search className="w-3.5 h-3.5 text-[#0EA5E9]" />
                     </div>
                   </div>
 
@@ -222,41 +234,17 @@ export function HeroSection() {
                       Creative Suite
                     </span>
                     <div className="grid grid-cols-2 gap-2.5">
-                      <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
-                        <img
-                          width={48}
-                          height={48}
-                          src="https://img.icons8.com/color/48/whatsapp--v1.png"
-                          alt="whatsapp--v1"
-                          className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
-                        />
+                      <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#EAEAEA] bg-white/95 shadow-xs flex items-center justify-center">
+                        <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#25D366]" />
                       </div>
-                      <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
-                        <img
-                          width={48}
-                          height={48}
-                          src="https://img.icons8.com/color/48/facebook-new.png"
-                          alt="facebook-new"
-                          className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
-                        />
+                      <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#EAEAEA] bg-white/95 shadow-xs flex items-center justify-center">
+                        <Facebook className="w-4 h-4 sm:w-5 sm:h-5 text-[#1877F2]" />
                       </div>
-                      <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
-                        <img
-                          width={94}
-                          height={94}
-                          src="https://img.icons8.com/3d-fluency/94/meta--v1.png"
-                          alt="meta--v1"
-                          className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
-                        />
+                      <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#EAEAEA] bg-white/95 shadow-xs flex items-center justify-center">
+                        <InfinityIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#0668E1]" />
                       </div>
-                      <div className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center">
-                        <img
-                          width={48}
-                          height={48}
-                          src="https://img.icons8.com/fluency/48/instagram-new.png"
-                          alt="instagram-new"
-                          className="h-7 w-7 sm:h-8 sm:w-8 object-contain"
-                        />
+                      <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-[#EAEAEA] bg-white/95 shadow-xs flex items-center justify-center">
+                        <Instagram className="w-4 h-4 sm:w-5 sm:h-5 text-[#E4405F]" />
                       </div>
                     </div>
                   </div>
@@ -277,14 +265,15 @@ export function HeroSection() {
                 </div>
               </motion.div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Engineering */}
           <motion.a
             href="#about"
             onClick={() => setSplitPercent(0)}
-            animate={{ opacity: engineeringOpacity }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: engineeringOpacity, x: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 text-center lg:text-right group block cursor-pointer"
           >
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-none text-[#333333] group-hover:text-[#111111] transition-colors">

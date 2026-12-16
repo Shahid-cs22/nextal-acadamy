@@ -30,9 +30,10 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="text-[17px] font-light tracking-wide text-white hover:text-[#C084FC] transition-colors"
+              className="group relative py-1 text-[17px] font-light tracking-wide text-white hover:text-[#C084FC] transition-colors"
             >
               {item.label}
+              <span className="pointer-events-none absolute left-0 right-0 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full nextal-gradient-bg transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </a>
           ))}
         </nav>

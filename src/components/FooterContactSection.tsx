@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { motion } from 'framer-motion';
 import {
   ChevronUp,
   Globe,
@@ -97,196 +98,197 @@ export function FooterContactSection() {
 
   return (
     <footer id="contact" className="bg-white scroll-mt-16 sm:scroll-mt-[88px]">
-      {/* 1. Top Contact Intro Band (#FFFFFF) */}
-      <div className="bg-white border-t border-b border-[#DDDDDD] py-14 sm:py-20">
+      {/* Unified Two-Column Contact Section */}
+      <div className="bg-white border-t border-[#EAEAEA] py-16 sm:py-24">
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
           <SectionDivider label="Contact" />
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-            {/* Left Column: contact. + intro + 2x2 circular icon links */}
-            <div className="lg:col-span-7">
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column: Editorial Intro + Contact Channel Cards + Unclipped Brand Strip */}
+            <div className="lg:col-span-5">
               <Reveal>
-                <p className="text-lg sm:text-2xl font-light leading-[1.35] text-[#757575] max-w-lg text-justify">
-                  {COMPANY_INFO.closingHeadline} Get in touch via our channels or send us an email.
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111111] leading-snug">
+                  {COMPANY_INFO.closingHeadline}
+                </h3>
+                <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#757575] text-justify">
+                  Get in touch via our direct channels or send us a message to start a project.
                 </p>
 
-                {/* 2x2 Circular Icon Discs + Colored Labels */}
-                <div className="mt-8 grid grid-cols-1 sm:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-y-5 sm:gap-y-6 gap-x-6">
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="group flex items-center gap-3.5 min-w-0"
+                    className="group flex items-center gap-3.5 rounded-xl border border-[#EAEAEA] nextal-ambient-card-subtle px-4 py-3.5 hover:border-[#EC4899]/40 hover:shadow-[0_8px_20px_rgba(236,72,153,0.08)] transition-all duration-200 min-w-0"
                   >
-                    <span className="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-[#EC4899] text-white flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105">
-                      <Mail className="w-5 h-5" />
+                    <span className="h-10 w-10 rounded-lg bg-[#EC4899]/10 border border-[#EC4899]/25 text-[#EC4899] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                      <Mail className="w-4 h-4" />
                     </span>
-                    <span className="text-sm sm:text-[15px] font-medium text-[#EC4899] group-hover:underline break-all sm:break-normal sm:whitespace-nowrap">
-                      {COMPANY_INFO.email}
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-mono uppercase tracking-wider text-[#757575]">
+                        Email Us
+                      </span>
+                      <span className="text-sm font-medium text-[#111111] group-hover:text-[#EC4899] transition-colors break-all sm:break-normal">
+                        {COMPANY_INFO.email}
+                      </span>
+                    </div>
                   </a>
 
                   <a
                     href={COMPANY_INFO.website}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center gap-3.5"
+                    className="group flex items-center gap-3.5 rounded-xl border border-[#EAEAEA] nextal-ambient-card-subtle px-4 py-3.5 hover:border-[#7C3AED]/40 hover:shadow-[0_8px_20px_rgba(124,58,237,0.08)] transition-all duration-200 min-w-0"
                   >
-                    <span className="h-12 w-12 rounded-full bg-[#7C3AED] text-white flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105">
-                      <Globe className="w-5 h-5" />
+                    <span className="h-10 w-10 rounded-lg bg-[#7C3AED]/10 border border-[#7C3AED]/25 text-[#7C3AED] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                      <Globe className="w-4 h-4" />
                     </span>
-                    <span className="text-[15px] font-medium text-[#7C3AED] group-hover:underline">
-                      {COMPANY_INFO.websiteDisplay}
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-mono uppercase tracking-wider text-[#757575]">
+                        Website
+                      </span>
+                      <span className="text-sm font-medium text-[#111111] group-hover:text-[#7C3AED] transition-colors truncate block">
+                        {COMPANY_INFO.websiteDisplay}
+                      </span>
+                    </div>
                   </a>
 
-                  <div className="flex items-center gap-3.5">
-                    <span className="h-12 w-12 rounded-full bg-[#0982C0] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <MapPin className="w-5 h-5" />
+                  <div className="flex items-center gap-3.5 rounded-xl border border-[#EAEAEA] nextal-ambient-card-subtle px-4 py-3.5 min-w-0">
+                    <span className="h-10 w-10 rounded-lg bg-[#0EA5E9]/10 border border-[#0EA5E9]/25 text-[#0EA5E9] flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4" />
                     </span>
-                    <span className="text-[15px] font-medium text-[#0982C0]">
-                      {COMPANY_INFO.location}
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-mono uppercase tracking-wider text-[#757575]">
+                        Presence
+                      </span>
+                      <span className="text-sm font-medium text-[#111111] truncate block">
+                        {COMPANY_INFO.location}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-3.5">
-                    <span className="h-12 w-12 rounded-full bg-[#333333] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <Sparkles className="w-5 h-5" />
+                  <div className="flex items-center gap-3.5 rounded-xl border border-[#EAEAEA] nextal-ambient-card-subtle px-4 py-3.5 min-w-0">
+                    <span className="h-10 w-10 rounded-lg bg-[#4F46E5]/10 border border-[#4F46E5]/25 text-[#4F46E5] flex items-center justify-center shrink-0">
+                      <Sparkles className="w-4 h-4" />
                     </span>
-                    <span className="text-[15px] font-medium text-[#333333]">
-                      {COMPANY_INFO.academyBrand}
-                    </span>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-mono uppercase tracking-wider text-[#757575]">
+                        Brand
+                      </span>
+                      <span className="text-sm font-medium text-[#111111] truncate block">
+                        {COMPANY_INFO.academyBrand}
+                      </span>
+                    </div>
                   </div>
+                </div>
+
+                {/* Unclipped Brand Identity Strip */}
+                <div className="mt-6 pt-5 border-t border-[#EAEAEA] flex items-center justify-between gap-4">
+                  <img
+                    src="/assets/nextal-academy-logo.webp"
+                    alt="Nextal Academy"
+                    className="h-10 w-auto object-contain"
+                  />
+                  <span className="text-[11px] font-mono text-[#757575]">
+                    India · UAE · GCC
+                  </span>
                 </div>
               </Reveal>
             </div>
 
-            {/* Right Column: Editorial Brand Showcase Card */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-md rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA] px-7 sm:px-8 py-9 shadow-[0_8px_24px_rgba(0,0,0,0.05)] overflow-hidden">
-                <div className="absolute -top-12 -right-12 h-44 w-44 rounded-full bg-[#EC4899]/15 blur-2xl pointer-events-none" />
-                <div className="absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#7C3AED]/15 blur-2xl pointer-events-none" />
+            {/* Right Column: Ambient Email Enquiry Form Card */}
+            <div className="lg:col-span-7">
+              <Reveal delay={0.08}>
+                <div className="rounded-2xl border border-[#EAEAEA] nextal-ambient-card p-6 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
+                    Send us an email
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#757575] mb-6">
+                    Tell us about your software, web, branding, or growth goals.
+                  </p>
 
-                <div className="relative z-10 flex flex-col justify-between gap-7">
-                  <div>
-                    <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#757575]">
-                      {COMPANY_INFO.name}
-                    </span>
-                  </div>
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="block text-sm font-medium text-[#333333] mb-1.5"
+                        >
+                          Name
+                        </label>
+                        <input
+                          id="contact-name"
+                          name="name"
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Your name"
+                          className="w-full h-11 px-4 rounded-lg bg-white border border-[#D4D4D8] text-sm sm:text-[15px] text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
+                        />
+                      </div>
 
-                  <div>
-                    <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#333333] leading-snug">
-                      {COMPANY_INFO.tagline}
-                    </p>
-                    <p className="mt-2.5 text-xs font-mono text-[#757575]">
-                      Digital Transformation · Apps · Software · Digital Marketing &amp; Growth
-                    </p>
-                  </div>
+                      <div>
+                        <label
+                          htmlFor="contact-email"
+                          className="block text-sm font-medium text-[#333333] mb-1.5"
+                        >
+                          Email
+                        </label>
+                        <input
+                          id="contact-email"
+                          name="email"
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="you@company.com"
+                          className="w-full h-11 px-4 rounded-lg bg-white border border-[#D4D4D8] text-sm sm:text-[15px] text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
+                        />
+                      </div>
+                    </div>
 
-                  <div className="pt-5 border-t border-[#E5E5E5] flex items-center justify-between gap-4">
-                    <div className="overflow-hidden">
-                      <img
-                        src="/assets/nextal-academy-logo.webp"
-                        alt="Nextal Academy"
-                        className="h-14 w-auto object-contain scale-125 origin-left"
+                    <div>
+                      <label
+                        htmlFor="contact-message"
+                        className="block text-sm font-medium text-[#333333] mb-1.5"
+                      >
+                        Message
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        required
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder="Tell us about your project or enquiry..."
+                        className="w-full h-36 p-4 rounded-lg bg-white border border-[#D4D4D8] text-sm sm:text-[15px] text-[#333333] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
                       />
                     </div>
-                    <span className="text-[11px] font-mono text-[#757575] shrink-0">
-                      {COMPANY_INFO.websiteDisplay}
-                    </span>
-                  </div>
+
+                    <div className="pt-1 flex justify-center">
+                      <motion.button
+                        type="submit"
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+                        className="h-12 px-8 rounded-lg nextal-gradient-bg hover:opacity-95 shadow-[0_6px_18px_rgba(124,58,237,0.28)] hover:shadow-[0_10px_24px_rgba(124,58,237,0.36)] text-white font-semibold text-base transition-shadow cursor-pointer"
+                      >
+                        Send email
+                      </motion.button>
+                    </div>
+                  </form>
+
+                  {submitted && (
+                    <div className="mt-5 rounded-lg border border-[#EAEAEA] bg-white px-4 py-3 flex items-center gap-2.5 text-sm text-[#333333]">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>
+                        Your email draft to <strong>{COMPANY_INFO.email}</strong> has been prepared.
+                      </span>
+                    </div>
+                  )}
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* 2. Lower Recessed Email Form Band (#FAFAFA + inset top shadow) */}
-      <div className="bg-[#FAFAFA] shadow-[inset_0_1px_4px_rgba(0,0,0,0.1)] py-16 sm:py-24">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-          <Reveal>
-            <h3 className="font-display text-3xl sm:text-[36px] font-light tracking-tight text-[#333333] mb-8">
-              Send us an email
-            </h3>
-
-            <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
-              {/* Left Column: Stacked Name + Email */}
-              <div className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block text-[17px] text-[#333333] mb-2"
-                  >
-                    Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    className="w-full h-12 px-4 rounded-lg bg-white border border-[#D4D4D8] shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block text-[17px] text-[#333333] mb-2"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full h-12 px-4 rounded-lg bg-white border border-[#D4D4D8] shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
-                  />
-                </div>
-              </div>
-
-              {/* Right Column: Message textarea aligned flush + right-aligned Send email button */}
-              <div className="flex flex-col">
-                <label
-                  htmlFor="contact-message"
-                  className="block text-[17px] text-[#333333] mb-2"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us about your project or enquiry..."
-                  className="w-full h-[148px] p-4 rounded-lg bg-white border border-[#D4D4D8] shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] text-[17px] text-[#333333] placeholder:text-[#9CA3AF] resize-none focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/15 transition-all"
-                />
-              </div>
-
-              <div className="md:col-span-2 mt-2 flex justify-center">
-                <button
-                  type="submit"
-                  className="h-12 px-7 rounded-lg nextal-gradient-bg hover:opacity-95 shadow-[0_6px_18px_rgba(124,58,237,0.28)] hover:shadow-[0_10px_24px_rgba(124,58,237,0.36)] text-white font-semibold text-[17px] transition-all cursor-pointer"
-                >
-                  Send email
-                </button>
-              </div>
-            </form>
-
-            {submitted && (
-              <div className="mt-6 rounded-lg border border-[#EAEAEA] bg-white px-4 py-3 flex items-center gap-2.5 text-sm text-[#333333]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>
-                  Your email draft to <strong>{COMPANY_INFO.email}</strong> has been prepared.
-                </span>
-              </div>
-            )}
-          </Reveal>
         </div>
       </div>
 
@@ -298,7 +300,13 @@ export function FooterContactSection() {
           aria-label="Back to top"
           className="absolute left-1/2 -translate-x-1/2 -top-6 h-12 w-28 rounded-t-full bg-[#F5F5F5] border-t border-l border-r border-[#E2E2E2] flex items-center justify-center text-[#757575] hover:text-[#7C3AED] transition-colors cursor-pointer"
         >
-          <ChevronUp className="w-5 h-5" />
+          <motion.span
+            animate={{ y: [0, -3, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="inline-flex"
+          >
+            <ChevronUp className="w-5 h-5" />
+          </motion.span>
         </button>
 
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 sm:grid-cols-3 items-center gap-4">

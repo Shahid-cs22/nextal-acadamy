@@ -1,4 +1,5 @@
 import { CLIENT_LOGOS } from '../data/portfolioData';
+import { SectionDivider } from './SectionDivider';
 
 interface MarqueeRowProps {
   brands: (typeof CLIENT_LOGOS)[number][];
@@ -50,12 +51,7 @@ export function ClientMarquee() {
       />
 
       <div className="relative w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-        {/* Centered two-tone editorial heading */}
-        <h2 className="mb-8 text-center font-display text-xl sm:text-3xl font-medium tracking-tight text-[#111111]">
-          <span className="text-[#757575]">Trusted across industries.</span>
-          <br />
-          <span className="font-semibold">Partnered with {CLIENT_LOGOS.length} global leaders.</span>
-        </h2>
+        <SectionDivider label="CLIENTS & PARTNERS" />
 
         {/* Dual opposing gradient edge-masked marquee strips */}
         <div className="border-y border-[#EAEAEA] divide-y divide-[#F2F2F2]">

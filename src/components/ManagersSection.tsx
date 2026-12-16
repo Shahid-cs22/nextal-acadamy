@@ -156,7 +156,7 @@ export function ManagersSection() {
                   <img
                     src={FOUNDER_PROFILE.photo}
                     alt={`${FOUNDER_PROFILE.name} — ${FOUNDER_PROFILE.designation}`}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
                   />
                 </div>
 
@@ -164,17 +164,20 @@ export function ManagersSection() {
                   {FOUNDER_PROFILE.socials.map((social) => {
                     const SocialIcon = FOUNDER_SOCIAL_ICONS[social.type];
                     return (
-                      <a
+                      <motion.a
                         key={social.type}
                         href={social.url}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${FOUNDER_PROFILE.name} on ${social.label}`}
                         title={social.label}
-                        className="h-10 w-10 rounded-full border border-[#EAEAEA] bg-white text-[#333333] shadow-xs flex items-center justify-center hover:border-[#7C3AED] hover:bg-[#7C3AED] hover:text-white transition-all duration-200"
+                        whileHover={{ scale: 1.1, y: -2 }}
+                        whileTap={{ scale: 0.94 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                        className="h-10 w-10 rounded-full border border-[#EAEAEA] bg-white text-[#333333] shadow-xs flex items-center justify-center hover:border-[#7C3AED] hover:bg-[#7C3AED] hover:text-white transition-colors duration-200"
                       >
                         <SocialIcon className="w-4 h-4" />
-                      </a>
+                      </motion.a>
                     );
                   })}
                 </div>
@@ -233,10 +236,13 @@ export function ManagersSection() {
             <Reveal delay={0.05}>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
                 {MANAGEMENT_PILLARS.map((pillar, idx) => (
-                  <button
+                  <motion.button
                     key={pillar.id}
                     type="button"
                     onClick={() => scrollToPillar(idx)}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.99 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 26 }}
                     className="flex items-center justify-between rounded-lg border border-[#EAEAEA] bg-[#FAFAFA] hover:bg-white hover:border-[#7C3AED]/40 px-4 py-3 text-xs transition-colors cursor-pointer text-left"
                   >
                     <span className="font-medium text-[#333333]">
@@ -246,7 +252,7 @@ export function ManagersSection() {
                     <span className="font-mono text-[11px] text-[#757575]">
                       {pillar.portfolioScope}
                     </span>
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </Reveal>
