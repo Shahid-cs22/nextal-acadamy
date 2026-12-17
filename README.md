@@ -1,72 +1,88 @@
-<!-- Animated Wave Header -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:3b82f6&height=220&section=header&text=Nextal%20Academy&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Modern%20Interactive%20Portfolio%20%26%20Academy%20Showcase&descAlignY=58&descSize=18" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:111827,55:6D28D9,100:A78BFA&height=220&section=header&text=Nextal%20Academy&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Management%20%26%20Project%20Portfolio&descAlignY=59&descSize=18" width="100%" alt="Nextal Academy — Management and Project Portfolio" />
 </p>
 
-<!-- Typing Animation -->
 <p align="center">
   <a href="https://nextal-acadamy.vercel.app">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=3B82F6&center=true&vCenter=true&width=600&lines=Built+with+TypeScript+%26+Vite;Interactive+Hero+Split+Orb+%26+Animations;Deployed+on+Vercel+with+SPA+Routing;Academy+Programs%2C+Process+%26+Testimonials" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=22&pause=1200&color=7C3AED&center=true&vCenter=true&width=720&lines=People%2C+projects%2C+and+ideas+in+one+place;An+interactive+showcase+for+Nextal+Academy;Built+with+React%2C+TypeScript%2C+and+Vite" alt="People, projects, and ideas in one place — an interactive Nextal Academy showcase" />
   </a>
 </p>
 
-<!-- Badges -->
 <p align="center">
-  <a href="https://nextal-acadamy.vercel.app">
-    <img src="https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
-  </a>
-  <img src="https://img.shields.io/badge/TypeScript-93.3%25-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-Bundler-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/github/last-commit/Shahid-cs22/nextal-acadamy?style=for-the-badge&color=3b82f6" alt="Last Commit" />
+  <a href="https://nextal-acadamy.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Visit%20site-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit the live site" /></a>
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=111827" alt="React 18" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 6" />
 </p>
 
----
-
-## ✨ About The Project
-
-**Nextal Academy** is a sleek, responsive portfolio and academy showcase web application. It combines smooth visual storytelling with modern frontend performance, featuring custom-built interactive sections, lazy-loaded project galleries, and seamless SPA routing.
-
-<p align="center">
-  <a href="https://nextal-acadamy.vercel.app"><strong>🌐 Explore Live Site »</strong></a>
-</p>
+<p align="center"><em>A digital home for Nextal Academy's people, process, projects, and programs.</em></p>
 
 ---
 
-## 🚀 Key Features
+## About
 
-- **Interactive Hero Section** — Circular split orb visuals with clean, modern layout alignment.
-- **Logo-Cloud Marquee** — Smoothly scrolling partner logos extracted and optimized for performance.
-- **Academy Programs & Process** — Dedicated sections detailing offerings, workflow, and learning paths.
-- **Testimonials & Contact** — Cleanly aligned contact columns with social links (including Instagram).
-- **Optimized Loading** — Lazy-loaded project assets for fast initial page renders.
-- **SPA Routing Ready** — Configured with `vercel.json` for zero-error client-side navigation.
+Nextal Academy is a management and project portfolio experience built to bring the academy's work and story together. Explore its team, approach, selected projects, leadership impact, testimonials, learning programs, and ways to get in touch—all in one polished, responsive site.
 
----
+## Highlights
 
-## 🛠️ Tech Stack
+- **Motion-led experience** — Animated introductions, scroll progress, and section reveals powered by Framer Motion.
+- **Project portfolio** — Browse featured work in a visual grid and open project details for a closer look.
+- **People and partners** — Meet the managers and discover client logos in a continuously moving marquee.
+- **The full story** — Dedicated process, leadership impact, testimonial, academy program, and FAQ sections.
+- **Contact-ready** — Clear contact and social links to make the next step easy.
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=ts,js,html,css,vite,vercel,git,github" alt="Tech Stack" />
-</p>
+## Built with
 
-| Language | Usage |
-| :--- | :--- |
-| **TypeScript** | 93.3% |
-| **JavaScript** | 4.5% |
-| **CSS** | 1.4% |
-| **HTML** | 0.8% |
+| Tool | Role |
+| --- | --- |
+| [React](https://react.dev/) | Component-based UI |
+| [TypeScript](https://www.typescriptlang.org/) | Typed application code |
+| [Vite](https://vite.dev/) | Development server and production bundler |
+| [Tailwind CSS](https://tailwindcss.com/) | Utility-first styling |
+| [Framer Motion](https://www.framer.com/motion/) | UI and scroll animations |
+| [Lucide](https://lucide.dev/) | Interface icons |
 
----
+## Get started
 
-## 📂 Project Structure
+### Requirements
+
+- Node.js 18 or newer
+- npm
+
+### Run locally
+
+```bash
+git clone https://github.com/Shahid-cs22/nextal-acadamy.git
+cd nextal-acadamy
+npm install
+npm run dev
+```
+
+Vite will print a local URL in the terminal when the development server is ready.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run lint` | Run the TypeScript check |
+| `npm run preview` | Preview the production build locally |
+
+## Project layout
 
 ```text
 nextal-acadamy/
-├── public/assets/         # Static assets, partner logos, and orb visuals
-├── scripts/               # Utility and asset extraction scripts
-├── src/                   # Core TypeScript source code & components
-├── index.html             # Application entry point
-├── package.json           # Dependencies and build scripts
-├── tsconfig.json          # TypeScript configuration
-├── vercel.json            # Vercel SPA routing configuration
-└── vite.config.ts         # Vite bundler setup
+├── public/assets/       # Images, logos, and other static assets
+├── scripts/             # Asset preparation utilities
+├── src/components/      # Page sections and reusable UI components
+├── src/data/            # Portfolio and company content
+├── src/App.tsx          # Main page composition
+├── src/index.css        # Global styles
+├── index.html           # HTML entry point
+└── package.json         # Dependencies and npm scripts
+```
+
+---
+
+<p align="center"><strong>Discover the work. Meet the people. Imagine what's next.</strong></p>
