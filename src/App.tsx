@@ -17,6 +17,7 @@ import { COMPANY_INFO, type PortfolioProject } from './data/portfolioData';
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadProgress, setLoadProgress] = useState(0);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -26,8 +27,25 @@ export default function App() {
   });
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 650);
-    return () => clearTimeout(timer);
+    let frameId = 0;
+    const duration = 600;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const ratio = Math.min(1, (now - start) / duration);
+      setLoadProgress(Math.round(ratio * 100));
+      if (ratio < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    const timer = setTimeout(() => setIsLoading(false), 680);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
@@ -48,16 +66,19 @@ export default function App() {
             className="fixed inset-0 z-[60] bg-white flex flex-col items-center justify-center gap-4"
           >
             <motion.img
-              src="/assets/nextal-academy-logo.webp"
+              src="/assets/nextal-loading-logo.png"
               alt={COMPANY_INFO.name}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.35 }}
-              className="h-12 w-auto object-contain"
+              className="h-14 w-14 object-contain"
             />
             <p className="font-display text-sm font-semibold tracking-wide text-[#111111]">
               {COMPANY_INFO.name}
             </p>
+            <span className="font-mono text-xs font-semibold tabular-nums text-[#7C3AED]">
+              {loadProgress}%
+            </span>
           </motion.div>
         )}
       </AnimatePresence>

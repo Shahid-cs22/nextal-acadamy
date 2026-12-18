@@ -10,6 +10,7 @@ import {
   Instagram,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/portfolioData';
+import { AnimatedText } from './AnimatedText';
 import { Reveal } from './Reveal';
 import { SectionDivider } from './SectionDivider';
 
@@ -109,7 +110,7 @@ export function FooterContactSection() {
               <Reveal className="h-full flex flex-col justify-between">
                 <div>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111111] leading-snug">
-                    {COMPANY_INFO.closingHeadline}
+                    <AnimatedText text={COMPANY_INFO.closingHeadline} mode="words" stagger={0.055} />
                   </h3>
                   <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#757575] text-justify">
                     Get in touch via our direct channels or send us a message to start a project.

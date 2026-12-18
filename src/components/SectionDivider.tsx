@@ -1,22 +1,27 @@
-import { motion } from 'framer-motion';
+import { AnimatedText } from './AnimatedText';
 
 interface SectionDividerProps {
   label: string;
 }
 
 export function SectionDivider({ label }: SectionDividerProps) {
+  const formatted = label
+    .toLowerCase()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+
   return (
     <div className="flex items-center justify-center mb-12">
-      <motion.span
-        initial={{ opacity: 0, y: 6 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      <h2
         style={{ fontFamily: 'var(--font-script)' }}
-        className="text-2xl sm:text-3xl font-semibold tracking-normal nextal-gradient-text capitalize whitespace-nowrap"
+        className="text-2xl sm:text-3xl font-semibold tracking-normal whitespace-nowrap"
       >
-        {label.toLowerCase()}
-      </motion.span>
+        <AnimatedText
+          text={formatted}
+          mode="chars"
+          stagger={0.024}
+          gradient
+        />
+      </h2>
     </div>
   );
 }

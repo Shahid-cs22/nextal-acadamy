@@ -17,6 +17,7 @@ import {
   MANAGEMENT_PILLARS,
   type ManagementPillar,
 } from '../data/portfolioData';
+import { AnimatedText } from './AnimatedText';
 import { Reveal } from './Reveal';
 import { SectionDivider } from './SectionDivider';
 
@@ -191,14 +192,14 @@ export function ManagersSection() {
                   {FOUNDER_PROFILE.name}
                 </h2>
                 <p className="mt-2 font-display text-lg sm:text-xl font-medium text-[#333333] leading-snug">
-                  {FOUNDER_PROFILE.headline}
+                  <AnimatedText text={FOUNDER_PROFILE.headline} mode="words" stagger={0.05} />
                 </p>
                 <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#757575] text-justify">
                   {FOUNDER_PROFILE.bio}
                 </p>
 
                 <div className="mt-6 pt-5 border-t border-[#EAEAEA] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="hidden sm:flex flex-wrap gap-1.5">
                     {FOUNDER_PROFILE.focusAreas.map((area) => (
                       <span
                         key={area}
@@ -223,7 +224,11 @@ export function ManagersSection() {
           <div className="lg:col-span-6 lg:order-1">
             <Reveal>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#333333] leading-[1.15]">
-                Leadership built on execution &amp; measurable ROI.
+                <AnimatedText
+                  text="Leadership built on execution & measurable ROI."
+                  mode="words"
+                  stagger={0.055}
+                />
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-[#757575] text-justify">
                 {COMPANY_INFO.whoWeAreExtended}

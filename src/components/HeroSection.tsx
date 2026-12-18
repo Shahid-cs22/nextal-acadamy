@@ -2,6 +2,7 @@ import { useRef, useState, type MouseEvent, type TouchEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, Layers } from 'lucide-react';
 import { COMPANY_INFO } from '../data/portfolioData';
+import { AnimatedText } from './AnimatedText';
 import { MagneticButton } from './MagneticButton';
 
 export function HeroSection() {
@@ -69,7 +70,7 @@ export function HeroSection() {
             className="lg:col-span-4 text-center lg:text-left group block cursor-pointer"
           >
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-none text-[#333333] group-hover:text-[#111111] transition-colors">
-              Creative
+              <AnimatedText text="Creative" mode="chars" immediate delay={0.12} stagger={0.035} />
             </h1>
             <p className="mt-3 text-sm sm:text-[17px] leading-relaxed text-[#757575] max-w-[330px] lg:min-h-[84px] mx-auto lg:mx-0 text-justify">
               Brand identity, social creatives, and visual storytelling that turn ideas into brands.
@@ -138,7 +139,7 @@ export function HeroSection() {
             className="lg:col-span-4 text-center lg:text-right group block cursor-pointer"
           >
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-none text-[#333333] group-hover:text-[#111111] transition-colors">
-              Developing
+              <AnimatedText text="Developing" mode="chars" immediate delay={0.18} stagger={0.035} />
             </h2>
             <p className="mt-3 text-sm sm:text-[17px] leading-relaxed text-[#757575] max-w-[330px] lg:min-h-[84px] mx-auto lg:ml-auto lg:mr-0 text-justify">
               Mobile apps, enterprise software, web platforms, and performance marketing.
@@ -155,8 +156,13 @@ export function HeroSection() {
         >
           <p className="text-sm sm:text-base text-[#757575] max-w-2xl text-justify leading-relaxed">
             <strong className="font-semibold text-[#333333]">{COMPANY_INFO.name}</strong> —{' '}
-            {COMPANY_INFO.tagline}. Delivering digital transformation, web &amp; app
-            development, branding, and performance growth across global markets.
+            <AnimatedText
+              text={`${COMPANY_INFO.tagline}. Delivering digital transformation, web & app development, branding, and performance growth across global markets.`}
+              mode="words"
+              immediate
+              delay={0.25}
+              stagger={0.03}
+            />
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
