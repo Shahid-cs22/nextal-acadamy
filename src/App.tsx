@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -18,6 +19,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
+  const lenisRef = useRef<Lenis | null>(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -47,6 +49,60 @@ export default function App() {
       clearTimeout(timer);
     };
   }, []);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    const handleAnchorClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement | null)?.closest('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#') return;
+      e.preventDefault();
+
+      if (hash === '#hero') {
+        lenis.scrollTo(0, { duration: 1.4 });
+        return;
+      }
+
+      const target = document.querySelector<HTMLElement>(hash);
+      if (!target) return;
+      const navOffset = window.innerWidth < 640 ? 64 : 88;
+      const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset);
+      lenis.resize();
+      lenis.scrollTo(targetY, { duration: 1.4 });
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+
+    return () => {
+      document.removeEventListener('click', handleAnchorClick);
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (selectedProject) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [selectedProject]);
 
   return (
     <div className="min-h-screen bg-white text-[#111111] selection:bg-[#7C3AED]/15 selection:text-[#7C3AED]">
